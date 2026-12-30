@@ -1,0 +1,167 @@
+CLASS ycl_display_bcn DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+    INTERFACES if_rap_query_provider.
+
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS ycl_display_bcn IMPLEMENTATION.
+  METHOD if_rap_query_provider~select.
+
+    IF io_request->is_data_requested( ).
+
+      TRY.
+          DATA(lr_filter) =
+            io_request->get_filter( )->get_as_ranges( ).
+
+        CATCH cx_rap_query_filter_no_range.
+          CLEAR lr_filter.
+      ENDTRY.
+
+      DATA(lv_entity) = io_request->get_entity_id( ).
+      DATA(lv_top)    = io_request->get_paging( )->get_page_size( ).
+      DATA(lv_skip)   = io_request->get_paging( )->get_offset( ).
+
+      DATA :
+        lr_date          TYPE RANGE OF ycy_i_einv_bcn-document_date,
+        lr_doc           TYPE RANGE OF ycy_i_einv_bcn-document_no,
+        lr_billing_doc   TYPE RANGE OF ycy_i_einv_bcn-custom1,
+        lt_sort_criteria TYPE abap_sortorder_tab,
+        lt_global        TYPE TABLE OF ycy_i_einv_BCN,
+        lt_global_p      TYPE TABLE OF ycyg_t_purchase,
+        lr_doc_p         TYPE RANGE OF ycy_i_einv_bcn-document_no,
+        lr_YEAR          TYPE RANGE OF ycyg_i_purchase-fiscalyear.
+
+      READ TABLE lr_filter
+        ASSIGNING FIELD-SYMBOL(<fs_filter>)
+        WITH KEY name = 'DOCUMENTNUMBER'.        "================Need to check in debugging & need to change
+
+      IF sy-subcs = 0.
+
+        lr_doc = CORRESPONDING #( VALUE #( lr_filter[ name = 'DOCUMENTNUMBER' ]-range OPTIONAL ) ). "================Need to check in debugging & need to change
+        lr_date = CORRESPONDING #( VALUE #( lr_filter[ name = 'DOCUMENTDATE' ]-range OPTIONAL ) ). "================Need to check in debugging & need to change
+        lr_doc_p = CORRESPONDING #( VALUE #( lr_filter[ name = 'DOCUMENTNUMBER' ]-range OPTIONAL ) ). "================Need to check in debugging & need to change
+        lr_YEAR = CORRESPONDING #( VALUE #( lr_filter[ name = 'FISCALYEAR' ]-range OPTIONAL ) ). "================Need to check in debugging & need to change
+
+      ENDIF.
+
+      DATA(lt_sort)   = io_request->get_sort_elements( ).        .
+      IF lt_sort IS NOT INITIAL.
+        lt_sort_criteria = VALUE #( FOR ls_sort IN lt_sort
+                                  ( name = ls_sort-element_name
+                                    descending = ls_sort-descending ) ).
+
+      ENDIF.
+
+      DATA(obj_sales) = NEW ycl_fetch_bcn(  ).
+      DATA(obj_purchase) = NEW ycl_purchase(  ).
+
+      IF lv_entity = 'YCY_P_EINV_BCN'.
+
+        obj_sales->prepare_json(
+            EXPORTING flag = ''
+                      lr_date = lr_date
+                      lr_doc = lr_doc
+            IMPORTING json = DATA(json_p)
+                      lt_create = DATA(lt_data)
+
+         ).
+        SORT lt_data BY (lt_sort_criteria).
+
+      ELSEIF lv_entity = 'YCYG_P_PURCHASE'.
+
+*        obj_purchase->prepare_json( EXPORTING flag     = ''
+*                                          lr_doc   = lr_doc_p
+*                                          lr_date  = lr_date
+*                                          lr_YEAR  = lr_YEAR
+*                                          iv_action = 'SAVEDOCUMENTS'
+*                                IMPORTING json     = DATA(json)
+*                                          lv_error = DATA(lv_error)
+*                                          lt_json  = DATA(lt_purchase) ).
+*
+*        SORT lt_purchase BY (lt_sort_criteria).
+
+      ENDIF.
+
+      IF lv_top > 0.
+        lt_global   = VALUE #( FOR ls_data   IN lt_data
+                               FROM lv_skip + 1 TO lv_skip + lv_top
+                               ( ls_data ) ).
+
+*        lt_global_p = VALUE #( FOR ls_data_p IN lt_purchase
+*                               FROM lv_skip + 1 TO lv_skip + lv_top
+*                               ( ls_data_p ) ).
+      ELSE.
+        lt_global   = lt_data.
+*        lt_global_p = lt_purchase.
+      ENDIF.
+
+"//////////////////////////////////////////////////--Only Testing Purpose Entered Manual Data--//////////////////////////////////////////////////
+*      APPEND VALUE #(
+*        documentnumber             = '43000005'
+*        documentdate               = '20261009'
+*        custom1                    = '43000005'
+*        purpose                    = 'EINV|OGST'
+*        returnperiod               = '102026'
+*        supplytype                 = 'S'
+*        documentvalue              = '1093860'
+*        taxablevalue               = '927000'
+*        itemtotal                  = '0'
+*        igstamount                 = '0'
+*        cgstamount                 = '83430'
+*        sgstamount                 = '83430'
+*        grossamount                = '1093860'
+*        rate                       = '18'
+*        quantity                   = '10000'
+*        transactiontype            = 'B2B'
+*        companycode                = '7070'
+*        referencedocumentnumber   = 'ADDITIONAL TRANS'
+*        referencedocumentdate     = '0'
+*        billtogstin                = '36AAECB5497R3ZQ'
+*        billtolegalname            = 'BGR MINING & INFRA PVT LIMITED'
+*        billtotradename            = 'BGR MINING & INFRA PVT LIMITED'
+*        billtoaddress1             = 'BGR Camp OfficePachwara North Coal Block4'
+*        billtoaddress2             = '12'
+*        billtocity                 = 'Amrapara'
+*        billtopincode              = '500034'
+*        transportdocdate           = '0'
+*        distancelevel              = '0'
+*        custom2                    = 'ZATI'
+*        custom6                    = '2101'
+*        irn_status                 = 'IRN Pending'
+*        irn_ser                    = '2'
+*        ewb_ser                    = '0'
+*      ) TO lt_global.
+"//////////////////////////////////////////////////--Only Testing Purpose Entered Manual Data--//////////////////////////////////////////////////
+
+
+      IF lt_global IS NOT INITIAL AND lv_entity = 'YCY_P_EINV_BCN'.
+
+        io_response->set_data( lt_global ).
+        io_response->set_total_number_of_records( lines( lt_global ) ).
+
+      ELSEIF lt_global_p IS NOT INITIAL AND lv_entity = 'YCYG_P_PURCHASE'.
+
+        io_response->set_data( lt_global_p ).
+*        io_response->set_total_number_of_records( lines( lt_purchase ) ).
+
+      ELSE.
+
+        io_response->set_data( lt_global ).
+        io_response->set_total_number_of_records( 0 ).
+
+
+      ENDIF.
+
+    ENDIF.
+
+  ENDMETHOD.
+
+ENDCLASS.
