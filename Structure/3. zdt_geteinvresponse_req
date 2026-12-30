@@ -1,0 +1,10 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zdt_geteinvresponse_req {
+
+  controller   : prxctrltab;
+  auth_token   : abap.string(0);
+  content_type : abap.string(0);
+  criterias    : zdt_geteinvresponse_req_cr_tab;
+
+}
