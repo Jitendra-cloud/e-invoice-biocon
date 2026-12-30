@@ -1,0 +1,12 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zei_sapauthentication_respo_p1 {
+
+  controller             : prxctrltab;
+  token                  : abap.string(0);
+  expiry_time_in_minutes : abap.string(0);
+  request_id             : abap.string(0);
+  errors                 : zei_sapauthentication_resp_tab;
+  root                   : zei_sapauthentication_res_tab1;
+
+}
