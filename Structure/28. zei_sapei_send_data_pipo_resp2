@@ -1,0 +1,8 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zei_sapei_send_data_pipo_resp2 {
+
+  controller                    : prxctrltab;
+  ei_sapei_send_data_pipo_respo : zei_sapei_send_data_pipo_resp1;
+
+}
