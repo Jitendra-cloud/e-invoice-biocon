@@ -1,0 +1,158 @@
+CLASS ycl_fetch_bcn DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+    DATA : lt_data TYPE TABLE OF ycy_i_einv_bcn,
+           ref_no  TYPE string.
+    DATA : iv_date TYPE RANGE OF ycy_i_einv_bcn-document_date,
+           iv_doc  TYPE RANGE OF ycy_i_einv_bcn-document_no.
+
+    DATA : lr_range TYPE RANGE OF ycy_i_einv_bcn-custom10.
+
+    TYPES: BEGIN OF ty_errors ,
+             code    TYPE string,
+             message TYPE string,
+             type    TYPE string,
+           END OF ty_errors .
+
+    TYPES: BEGIN OF ty_property_error1,
+             propertyname TYPE string,
+             errors       TYPE STANDARD TABLE OF ty_errors WITH EMPTY KEY,
+           END OF ty_property_error1.
+
+    TYPES: ty_t_property TYPE STANDARD TABLE OF ty_property_error1 WITH EMPTY KEY.
+
+    DATA : t_error TYPE ty_t_property.
+
+    METHODS      prepare_json
+      IMPORTING
+        all       TYPE abap_boolean OPTIONAL
+        flag      TYPE string
+        iv_module TYPE c OPTIONAL
+        lr_date   LIKE iv_date OPTIONAL
+        lr_doc    LIKE iv_doc OPTIONAL
+        lt_tran   TYPE ANY TABLE OPTIONAL
+      EXPORTING
+        json      TYPE string
+        lt_create LIKE lt_data.
+
+    METHODS call_cpi
+      IMPORTING
+        json           TYPE string
+        flag           TYPE abap_bool
+        iflow_endpoint TYPE string
+        iv_action      TYPE string
+      EXPORTING
+        resp           TYPE string
+        lt_json        LIKE lt_data
+        lv_pdf_xtring  TYPE xstring
+        tt_errors      LIKE t_error
+        lv_error_msg   TYPE string.
+
+    METHODS prepare_cancel
+      EXPORTING
+        json    TYPE string
+      CHANGING
+        lt_data TYPE ANY TABLE.
+
+    METHODS gst_cancel
+      EXPORTING
+        json    TYPE string
+      CHANGING
+        lt_data TYPE ANY TABLE.
+
+    METHODS getirn1
+      EXPORTING
+        json     TYPE string
+      CHANGING
+        lt_data1 TYPE ANY TABLE.
+
+    METHODS getewb
+      EXPORTING
+        json     TYPE string
+      CHANGING
+        lt_data2 TYPE ANY TABLE.
+
+    METHODS genewb
+      EXPORTING
+        json     TYPE string
+      CHANGING
+        lt_data3 TYPE ANY TABLE.
+
+    METHODS pdf
+      EXPORTING
+        json     TYPE string
+      CHANGING
+        lt_data4 TYPE ANY TABLE.
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS ycl_fetch_bcn IMPLEMENTATION.
+
+  METHOD call_cpi.
+
+  ENDMETHOD.
+
+
+  METHOD genewb.
+
+  ENDMETHOD.
+
+
+  METHOD getewb.
+
+  ENDMETHOD.
+
+
+  METHOD getirn1.
+
+  ENDMETHOD.
+
+
+  METHOD pdf.
+
+  ENDMETHOD.
+
+
+  METHOD prepare_cancel.
+
+  ENDMETHOD.
+
+
+  METHOD gst_cancel.
+
+
+  ENDMETHOD.
+
+
+  METHOD prepare_json.
+
+    ycl_utility_biocon=>get_instance( )->read_variant_variables( ).
+
+    ycl_utility_biocon=>get_instance( )->get_data( s_date  = lr_date
+                                                   s_bukrs = lr_doc ).
+
+    ycl_utility_biocon=>get_instance( )->get_data_fi_posting( s_date  = lr_date
+                                                              s_bukrs = lr_doc ).
+
+    ycl_utility_biocon=>get_instance( )->populate_final_table( ).
+
+    ycl_utility_biocon=>get_instance( )->populate_final_fi( ).
+
+    ycl_utility_biocon=>get_instance( )->cyg_convert( s_date  = lr_date
+                                                      s_bukrs = lr_doc ).
+
+    "Filling lt_create
+    lt_create = ycl_utility_biocon=>get_instance( )->display_data( ).
+
+
+    ycl_utility_biocon=>get_instance( )->po_transfer( ).
+
+  ENDMETHOD.
+
+ENDCLASS.
