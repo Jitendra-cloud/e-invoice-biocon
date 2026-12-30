@@ -1,0 +1,10 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zei_get_data_ref_pipo_request {
+
+  controller   : prxctrltab;
+  auth_token   : abap.string(0);
+  content_type : abap.string(0);
+  reference_id : abap.string(0);
+
+}
