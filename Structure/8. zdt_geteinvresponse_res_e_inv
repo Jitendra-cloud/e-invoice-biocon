@@ -1,0 +1,17 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zdt_geteinvresponse_res_e_inv {
+
+  controller     : prxctrltab;
+  push_date      : abap.string(0);
+  push_status    : abap.string(0);
+  ack_number     : abap.string(0);
+  ack_date       : abap.string(0);
+  irn            : abap.string(0);
+  signed_invoice : abap.string(0);
+  signed_qrcode  : abap.string(0);
+  qr_code        : abap.string(0);
+  qr_code_data   : abap.string(0);
+  errors         : zdt_geteinvresponse_res_er_tab;
+
+}
