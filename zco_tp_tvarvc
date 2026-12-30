@@ -1,0 +1,10 @@
+@EndUserText.label : 'TVARVC Structure'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+define structure zco_tp_tvarvc {
+
+  name  : rvari_vnam;
+  low   : rvari_val_255;
+  high  : rvari_val_255;
+  blart : blart;
+
+}
