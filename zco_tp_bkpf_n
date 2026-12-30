@@ -1,0 +1,16 @@
+@EndUserText.label : 'BKPF New Structure'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+define structure zco_tp_bkpf_n {
+
+  bukrs     : bukrs;
+  belnr     : belnr_d;
+  gjahr     : gjahr;
+  blart     : blart;
+  bldat     : bldat;
+  budat     : budat;
+  xblnr     : xblnr1;
+  waers     : waers;
+  xreversal : xreversal;
+  kursf     : kursf;
+
+}
