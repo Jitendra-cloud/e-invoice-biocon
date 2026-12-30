@@ -1,0 +1,11 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zei_sapget_data_ref_pipo_resp3 {
+
+  controller       : prxctrltab;
+  eway_bill_number : abap.string(0);
+  generated_date   : abap.string(0);
+  valid_upto       : abap.string(0);
+  errors           : zei_sapget_data_ref_pipo__tab6;
+
+}
