@@ -1,0 +1,28 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zdt_geteinvresponse_res_root {
+
+  controller      : prxctrltab;
+  location_gstin  : abap.string(0);
+  location_name   : abap.string(0);
+  document_number : abap.string(0);
+  document_date   : abap.string(0);
+  supply_type     : abap.string(0);
+  document_type   : abap.string(0);
+  bill_from_gstin : abap.string(0);
+  port_code       : abap.string(0);
+  custom1         : abap.string(0);
+  custom2         : abap.string(0);
+  custom3         : abap.string(0);
+  custom4         : abap.string(0);
+  custom5         : abap.string(0);
+  custom6         : abap.string(0);
+  custom7         : abap.string(0);
+  custom8         : abap.string(0);
+  custom9         : abap.string(0);
+  custom10        : abap.string(0);
+  e_inv           : zdt_geteinvresponse_res_e__tab;
+  property_name   : abap.string(0);
+  errors          : zdt_geteinvresponse_res_e_tab3;
+
+}
