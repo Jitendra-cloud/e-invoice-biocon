@@ -1,0 +1,27 @@
+@EndUserText.label : 'BSEG New Structure'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+define structure zco_tp_bseg_n {
+
+  bukrs   : bukrs;
+  belnr   : belnr_d;
+  gjahr   : gjahr;
+  buzei   : buzei;
+  buzid   : buzid;
+  koart   : koart;
+  @Semantics.amount.currencyCode : 'zco_tp_bseg_n.waers'
+  wrbtr   : wrbtr;
+  waers   : waers;
+  hkont   : hkont;
+  kunnr   : kunnr;
+  rebzg   : rebzg;
+  rebzj   : rebzj;
+  matnr   : matnr;
+  @Semantics.quantity.unitOfMeasure : 'zco_tp_bseg_n.meins'
+  menge   : menge_d;
+  meins   : abap.unit(3);
+  bupla   : bupla;
+  taxps   : tax_posnr;
+  hsn_sac : j_1ig_hsn_sac;
+  gsber   : gsber;
+
+}
