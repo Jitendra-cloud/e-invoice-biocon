@@ -1,0 +1,8 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zei_get_data_ref_pipo_req_mt {
+
+  controller                  : prxctrltab;
+  ei_get_data_ref_pipo_req_mt : zei_get_data_ref_pipo_request;
+
+}
