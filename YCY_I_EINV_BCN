@@ -1,0 +1,261 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Interface View For EINV'
+@Metadata.ignorePropagatedAnnotations: true
+@ObjectModel.query.implementedBy: 'ABAP:YCL_DISPLAY_BCN'
+define root view entity YCY_I_EINV_BCN
+  as select from ycyg_t_einv_bcnf as a
+
+  association [1..*] to YCYG_I_BILLINGITEM as _ITEM on  $projection.custom1       = _ITEM.BillingDocument
+                                                    and $projection.document_date = _ITEM.BillingDocumentDate
+
+{
+  key a.document_no,
+  key a.document_date,
+      a.bukrs,
+      a.location_gstin,
+      a.custom2,
+      a.branch,
+      a.hsn,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.rate,
+      a.itemname,
+      a.uqc,
+      a.loc_legal_name,
+      a.productcode,
+      a.return_period,
+      a.liabilitydischargereturnperiod,
+      a.itcclaimreturnperiod,
+      a.purpose,
+      a.autopushorgenerate,
+      a.supply_type,
+      a.irn,
+      a.document_type,
+      a.transaction_type,
+      a.transactionnature,
+      a.transaction_type_desc,
+      a.taxpayertype,
+      a.document_seriescode,
+      a.reference_doc_number,
+      a.reference_doc_date,
+      a.bill_from_gstin,
+      a.billfromlegalname,
+      a.bill_from_trade_name,
+      a.bill_from_vendor_code,
+      a.bill_from_address1,
+      a.bill_from_address2,
+      a.bill_from_city,
+      a.bill_from_state,
+      a.bill_from_pincode,
+      a.bill_from_phone,
+      a.bill_from_email,
+      a.dispatchfromgstin,
+      a.dispatch_from_trade_name,
+      a.dispatch_from_vendor_code,
+      a.dispatch_from_add1,
+      a.dispatch_from_add2,
+      a.dispatch_from_city,
+      a.dispatch_from_state,
+      a.dispatch_from_pincode,
+      a.billtogstin,
+      a.billtolegalname,
+      a.billtotradename,
+      a.billtovendorcode,
+      a.billtoaddress1,
+      a.billtoaddress2,
+      a.billtocity,
+      a.billtostatecode,
+      a.billtopincode,
+      a.billtophone,
+      a.billtoemail,
+      a.ship_to_gstin,
+      a.shiptolegalname,
+      a.shiptotradename,
+      a.shiptovendorcode,
+      a.ship_to_address1,
+      a.ship_to_address2,
+      a.ship_to_city,
+      a.shiptostatecode,
+      a.ship_to_pincode,
+      a.payment_type,
+      a.mode_of_payment,
+      a.payment_amount,
+      a.advancepaidamount,
+      a.payment_date,
+      a.payment_remarks,
+      a.payment_terms,
+      a.payment_instruction,
+      a.payee_name,
+      a.payee_account_number,
+      a.amt_due_for_payment,
+      a.ifsc,
+      a.credittransfer,
+      a.direct_debit,
+      a.creditdays,
+      a.transaction_ref_id,
+      a.credit_availed_date,
+      a.credit_reversal_date,
+      a.refdocumentremarks,
+      a.refdocumentperiodstartdate,
+      a.refdocumentperiodenddate,
+      a.refprecedingdocumentdetails,
+      a.refcontractdetails,
+      a.addsupportingdocdetails,
+      a.bill_number,
+      a.bill_date,
+      a.portcode,
+      a.doc_currency_code,
+      a.destinationcountry,
+      a.exportduty,
+      a.pos,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.document_value,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.documentvalueinforeigncurrency,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.roundoffamount,
+      a.differential_percent,
+      a.reverse_charge,
+      a.claim_refund,
+      a.under_igst_act,
+      a.refund_eligibility,
+      a.ecommerce_gstin,
+      a.tdsgstin,
+      a.pnroruniquenumber,
+      a.availprovisionalitc,
+      a.original_gstin,
+      a.original_state_code,
+      a.original_trade_name,
+      a.originaldocumenttype,
+      a.original_doc_number,
+      a.original_doc_date,
+      a.original_return_period,
+      a.original_taxable_value,
+      a.original_portcode,
+      a.transportdatetime,
+      a.transporter_id,
+      a.transporter_name,
+      a.transport_mode,
+      a.distance_level_km,
+      a.transport_doc_num,
+      a.transport_doc_date,
+      a.vehicle_number,
+      a.vehicle_type,
+      a.to_email_addr,
+      a.to_mobile_numbers,
+      a.jworiginaldocumentnumber,
+      a.jworiginaldocumentdate,
+      a.jwdocumentnumber,
+      a.jwdocumentdate,
+      a.custom1,
+      a.custom3,
+      a.custom4,
+      a.custom5,
+      a.custom6,
+      a.custom7,
+      a.custom8,
+      a.custom9,
+      a.custom10,
+      a.serialnumber,
+      a.isservice,
+      a.item_description,
+      a.natureofjwdone,
+      a.barcode,
+      @Semantics.quantity.unitOfMeasure : 'uqc'
+      a.quantity,
+      @Semantics.quantity.unitOfMeasure : 'uqc'
+      a.free_quantity,
+      a.lossunitofmeasure,
+      a.losstotalquantity,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.cessrate,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.statecessrate,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.cess_non_advalo_rate,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.price_per_quantity,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.discount_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.gross_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.other_charges,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.taxable_value,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.pretaxvalue,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.igst_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.cgst_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.sgst_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.cess_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.state_cess_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.state_cess_non_advalo_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.cess_non_advalo_amount,
+      a.orderlinereference,
+      a.origincountry,
+      a.itemserialnumber,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.item_total,
+      a.itemattributedetails,
+      a.tax_type,
+      a.batch_name_number,
+      a.batch_expiry_date,
+      a.warranty_date,
+      a.itc_eligibility,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.itc_igst_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.itc_cgst_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.itc_sgst_amount,
+      @Semantics.amount.currencyCode : 'doc_currency_code'
+      a.itc_cess_amount,
+      a.custom_item1,
+      a.custom_item2,
+      a.custom_item3,
+      a.custom_item4,
+      a.custom_item5,
+      a.custom_item6,
+      a.custom_item7,
+      a.custom_item8,
+      a.custom_item9,
+      a.custom_item10,
+
+//      case
+//      when a.irn_cancel = 'X' then 'IRN Cancelled'
+//      when a.irn_fail = 'X' then 'Error!'
+//      when a.signed_qrcode1 = ''  then  'IRN Pending'
+//      else 'IRN Generated'
+//      end as irn_status,
+//      case
+//      when a.irn_cancel = 'X' then 1
+//      when a.irn_fail = 'X'   then 1
+//      when a.signed_qrcode1 = ''  then 2
+//      else 3
+//      end as irn_ser,
+//
+//      case
+//      when a.ewb_cancel = 'X' then 'E-Way Bill Cancelled'
+//      when a.ewb_fail = 'X' then 'Error!'
+//      when a.eway_bill_number        = ''  then 'E-Way Bill Pending'
+//      else 'E-Way Bill Generated'
+//      end as ewb_status,
+//
+//      case
+//      when a.ewb_cancel = 'X' then 1
+//      when a.ewb_fail = 'X' then 1
+//      when a.eway_bill_number        = ''  then 2
+//      else 3
+//      end as ewb_ser,
+
+      @ObjectModel.filter.enabled: false
+
+      _ITEM
+}
