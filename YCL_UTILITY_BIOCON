@@ -1,0 +1,3680 @@
+CLASS ycl_utility_biocon DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PRIVATE .
+
+  PUBLIC SECTION.
+    INTERFACES zif_gst_constants.
+
+    ALIASES gt_final  FOR zif_gst_constants~gt_final .
+    ALIASES gt_final2  FOR zif_gst_constants~gt_final2 .
+    ALIASES gw_final  FOR zif_gst_constants~gw_final .
+    ALIASES gw_final2  FOR zif_gst_constants~gw_final2 .
+    ALIASES gt_bseg_n  FOR zif_gst_constants~gt_bseg_n .
+    ALIASES gt_bseg_n2  FOR zif_gst_constants~gt_bseg_n2 .
+    ALIASES gw_fidoctype  FOR zif_gst_constants~gw_fidoctype .
+    ALIASES gt_fidoctype  FOR zif_gst_constants~gt_fidoctype .
+    ALIASES gw_cgst_n  FOR zif_gst_constants~gw_cgst_n .
+    ALIASES gw_sgst_n  FOR zif_gst_constants~gw_sgst_n .
+    ALIASES gw_igst_n  FOR zif_gst_constants~gw_igst_n .
+    ALIASES gw_ugst_n  FOR zif_gst_constants~gw_ugst_n .
+    ALIASES gt_bkpf_n  FOR zif_gst_constants~gt_bkpf_n .
+    ALIASES gv_time_st  FOR zif_gst_constants~gv_time_st .
+    ALIASES gt_tgsbt_n  FOR zif_gst_constants~gt_tgsbt_n .
+    ALIASES gt_mlan  FOR zif_gst_constants~gt_mlan .
+    ALIASES gt_t001_n  FOR zif_gst_constants~gt_t001_n .
+    ALIASES gt_adrc_n  FOR zif_gst_constants~gt_adrc_n .
+    ALIASES gt_kna1_n  FOR zif_gst_constants~gt_kna1_n .
+    ALIASES gt_d2t005u_n  FOR zif_gst_constants~gt_d2t005u_n .
+    ALIASES gt_t604n  FOR zif_gst_constants~gt_t604n .
+    ALIASES gt_j_1bbranch  FOR zif_gst_constants~gt_j_1bbranch .
+    ALIASES gt_bset_n  FOR zif_gst_constants~gt_bset_n .
+    ALIASES tp_vbrk FOR zif_gst_constants~tp_vbrk.
+    ALIASES tp_vbpa FOR zif_gst_constants~tp_vbpa.
+    ALIASES gt_vbrk FOR zif_gst_constants~gt_vbrk.
+    ALIASES gt_vbrk1 FOR zif_gst_constants~gt_vbrk1.
+    ALIASES gt_vbrp FOR zif_gst_constants~gt_vbrp.
+    ALIASES gt_vbrp1 FOR zif_gst_constants~gt_vbrp1.
+    ALIASES gt_bkpf FOR zif_gst_constants~gt_bkpf.
+    ALIASES gt_bseg FOR zif_gst_constants~gt_bseg.
+    ALIASES gt_gst FOR zif_gst_constants~gt_gst.
+    ALIASES gt_konv FOR zif_gst_constants~gt_konv.
+    ALIASES gt_vbfa FOR zif_gst_constants~gt_vbfa.
+    ALIASES gt_t001w FOR zif_gst_constants~gt_t001w.
+    ALIASES gt_bukrs FOR zif_gst_constants~gt_bukrs.
+    ALIASES gt_adrc FOR zif_gst_constants~gt_adrc.
+    ALIASES gv_gjahr FOR zif_gst_constants~gv_gjahr.
+    ALIASES gt_tvfkt FOR zif_gst_constants~gt_tvfkt.
+    ALIASES gw_vbrk FOR zif_gst_constants~gw_vbrk.
+    ALIASES gt_vbpa FOR zif_gst_constants~gt_vbpa.
+    ALIASES gt_vbpa1 FOR zif_gst_constants~gt_vbpa1.
+    ALIASES gt_fvbpa FOR zif_gst_constants~gt_fvbpa.
+    ALIASES gw_vbpa1 FOR zif_gst_constants~gw_vbpa1.
+    ALIASES gt_dvbpa FOR zif_gst_constants~gt_dvbpa.
+    ALIASES gt_tkna1 FOR zif_gst_constants~gt_tkna1.
+    ALIASES gt_adrc_r FOR zif_gst_constants~gt_adrc_r.
+    ALIASES gw_tmp FOR zif_gst_constants~gw_tmp.
+    ALIASES gt_tmp FOR zif_gst_constants~gt_tmp.
+    ALIASES gt_temp FOR zif_gst_constants~gt_temp.
+    ALIASES gt_tmp2 FOR zif_gst_constants~gt_tmp2.
+    ALIASES gw_tmp2 FOR zif_gst_constants~gw_tmp2.
+    ALIASES gw_dvbpa FOR zif_gst_constants~gw_dvbpa.
+    ALIASES gw_tkna1 FOR zif_gst_constants~gw_tkna1.
+    ALIASES gw_fvbpa FOR zif_gst_constants~gw_fvbpa.
+    ALIASES gw_temp FOR zif_gst_constants~gw_temp.
+    ALIASES gt_d2t005u FOR zif_gst_constants~gt_d2t005u.
+    ALIASES gt_tgsbt FOR zif_gst_constants~gt_tgsbt.
+    ALIASES gt_vbak FOR zif_gst_constants~gt_vbak.
+    ALIASES gt_tvaut FOR zif_gst_constants~gt_tvaut.
+    ALIASES gt_t001w_t FOR zif_gst_constants~gt_t001w_t.
+    ALIASES gt_t005u FOR zif_gst_constants~gt_t005u.
+    ALIASES gt_tmp0 FOR zif_gst_constants~gt_tmp0.
+    ALIASES gw_vbrp FOR zif_gst_constants~gw_vbrp.
+    ALIASES gw_tmp0 FOR zif_gst_constants~gw_tmp0.
+    ALIASES gt_vbrp_f FOR zif_gst_constants~gt_vbrp_f.
+    ALIASES gw_vbrp_f FOR zif_gst_constants~gw_vbrp_f.
+    ALIASES gw_tmp_0 FOR zif_gst_constants~gw_tmp_0.
+    ALIASES gt_tmp_0 FOR zif_gst_constants~gt_tmp_0.
+    ALIASES gt_tmp_f FOR zif_gst_constants~gt_tmp_f.
+    ALIASES gw_tmp_f FOR zif_gst_constants~gw_tmp_f.
+    ALIASES gt_t001l FOR zif_gst_constants~gt_t001l.
+    ALIASES gt_dkna1 FOR zif_gst_constants~gt_dkna1.
+    ALIASES gt_dt005u FOR zif_gst_constants~gt_dt005u.
+    ALIASES rs_sdfi_blart FOR zif_gst_constants~rs_sdfi_blart.
+    ALIASES gt_vbfa_c FOR zif_gst_constants~gt_vbfa_c.
+    ALIASES gt_vbfa_m FOR zif_gst_constants~gt_vbfa_m.
+    ALIASES gt_vbrk_cdn FOR zif_gst_constants~gt_vbrk_cdn.
+    ALIASES gw_vbrk1 FOR zif_gst_constants~gw_vbrk1.
+    ALIASES gt_name1 FOR zif_gst_constants~gt_name1.
+    ALIASES gt_makt FOR zif_gst_constants~gt_makt.
+    ALIASES gt_marc FOR zif_gst_constants~gt_marc.
+    ALIASES gt_adrc_w FOR zif_gst_constants~gt_adrc_w.
+    ALIASES gt_knvi FOR zif_gst_constants~gt_knvi.
+    ALIASES gt_tvarvc FOR zif_gst_constants~gt_tvarvc.
+    ALIASES gt_doctyp FOR zif_gst_constants~gt_doctyp.
+    ALIASES gt_doctyp_cancel FOR zif_gst_constants~gt_doctyp_cancel.
+    ALIASES gv_file FOR zif_gst_constants~gv_file.
+    ALIASES gv_timestamp FOR zif_gst_constants~gv_timestamp.
+    ALIASES gw_sale_cond FOR zif_gst_constants~gw_sale_cond.
+    ALIASES gw_disc_cond FOR zif_gst_constants~gw_disc_cond.
+    ALIASES gw_sdfi_blart FOR zif_gst_constants~gw_sdfi_blart.
+    ALIASES gw_tvarvc FOR zif_gst_constants~gw_tvarvc.
+    ALIASES gw_doctyp FOR zif_gst_constants~gw_doctyp.
+    ALIASES rs_sale_cond FOR zif_gst_constants~rs_sale_cond.
+    ALIASES rs_disc_cond FOR zif_gst_constants~rs_disc_cond.
+    ALIASES gw_doctyp_cancel FOR zif_gst_constants~gw_doctyp_cancel.
+    ALIASES gt_ztmm_migo_sez FOR zif_gst_constants~gt_ztmm_migo_sez.
+    ALIASES gw_unit FOR zif_gst_constants~gw_unit.
+    ALIASES gt_unit FOR zif_gst_constants~gt_unit.
+    ALIASES gw_mlan FOR zif_gst_constants~gw_mlan.
+    ALIASES gw_tgsbt FOR zif_gst_constants~gw_tgsbt.
+    ALIASES gw_tvfkt FOR zif_gst_constants~gw_tvfkt.
+    ALIASES gw_t001w_t FOR zif_gst_constants~gw_t001w_t.
+    ALIASES gw_state FOR zif_gst_constants~gw_state.
+    ALIASES gt_state FOR zif_gst_constants~gt_state.
+    ALIASES gw_t005u FOR zif_gst_constants~gw_t005u.
+    ALIASES gw_t001l FOR zif_gst_constants~gw_t001l.
+    ALIASES gw_dkna1 FOR zif_gst_constants~gw_dkna1.
+    ALIASES gw_vbfa_m FOR zif_gst_constants~gw_vbfa_m.
+    ALIASES gw_vbrk_cdn FOR zif_gst_constants~gw_vbrk_cdn.
+    ALIASES gw_dt005u FOR zif_gst_constants~gw_dt005u.
+    ALIASES gw_vbak FOR zif_gst_constants~gw_vbak.
+    ALIASES gw_tvaut FOR zif_gst_constants~gw_tvaut.
+    ALIASES gw_bkpf FOR zif_gst_constants~gw_bkpf.
+    ALIASES gw_bseg FOR zif_gst_constants~gw_bseg.
+    ALIASES gw_vbfa_c FOR zif_gst_constants~gw_vbfa_c.
+    ALIASES gw_t001w FOR zif_gst_constants~gw_t001w.
+    ALIASES gw_bukrs FOR zif_gst_constants~gw_bukrs.
+    ALIASES gw_gst FOR zif_gst_constants~gw_gst.
+    ALIASES gw_adrc_w FOR zif_gst_constants~gw_adrc_w.
+    ALIASES v_adrnr FOR zif_gst_constants~v_adrnr.
+    ALIASES v_adrnr_re FOR zif_gst_constants~v_adrnr_re.
+    ALIASES lv_adrnr FOR zif_gst_constants~lv_adrnr.
+    ALIASES lv_per_unit FOR zif_gst_constants~lv_per_unit.
+    ALIASES gw_name1 FOR zif_gst_constants~gw_name1.
+    ALIASES gw_konv FOR zif_gst_constants~gw_konv.
+    ALIASES gw_knvi FOR zif_gst_constants~gw_knvi.
+    ALIASES gw_makt FOR zif_gst_constants~gw_makt.
+    ALIASES gw_marc FOR zif_gst_constants~gw_marc.
+    ALIASES lv_igst_rate2 FOR zif_gst_constants~lv_igst_rate2.
+    ALIASES gw_ship_bill FOR zif_gst_constants~gw_ship_bill.
+    ALIASES gw_final3 FOR zif_gst_constants~gw_final3.
+    ALIASES gt_final3 FOR zif_gst_constants~gt_final3.
+    ALIASES gt_ship_bill FOR zif_gst_constants~gt_ship_bill.
+    ALIASES gw_bseg_n FOR zif_gst_constants~gw_bseg_n.
+    ALIASES gw_tgsbt_n FOR zif_gst_constants~gw_tgsbt_n.
+    ALIASES gw_bseg_n2 FOR zif_gst_constants~gw_bseg_n2.
+    ALIASES gw_t604n FOR zif_gst_constants~gw_t604n.
+    ALIASES gw_bset_n FOR zif_gst_constants~gw_bset_n.
+    ALIASES gw_bkpf_n FOR zif_gst_constants~gw_bkpf_n.
+    ALIASES gw_t001_n FOR zif_gst_constants~gw_t001_n.
+    ALIASES gw_adrc_n FOR zif_gst_constants~gw_adrc_n.
+    ALIASES gw_kna1_n FOR zif_gst_constants~gw_kna1_n.
+    ALIASES gw_d2t005u_n FOR zif_gst_constants~gw_d2t005u_n.
+    ALIASES gw_j_1bbranch FOR zif_gst_constants~gw_j_1bbranch.
+    ALIASES l_str_final_temp_final FOR zif_gst_constants~l_str_final_temp_final.
+    ALIASES ls_doc_val FOR zif_gst_constants~ls_doc_val.
+    ALIASES lt_doc_val FOR zif_gst_constants~lt_doc_val.
+    ALIASES l_tab_out_final1 FOR zif_gst_constants~l_tab_out_final1.
+    ALIASES g_tab_global FOR zif_gst_constants~g_tab_global.
+    ALIASES g_str_global FOR zif_gst_constants~g_str_global.
+    ALIASES g_str_global_tmp FOR zif_gst_constants~g_str_global_tmp.
+    ALIASES g_tab_output_auth2 FOR zif_gst_constants~g_tab_output_auth2.
+    ALIASES g_tab_input_auth2 FOR zif_gst_constants~g_tab_input_auth2.
+    ALIASES g_refid FOR zif_gst_constants~g_refid.
+    ALIASES g_tab_global_e FOR zif_gst_constants~g_tab_global_e.
+    ALIASES lv_srno FOR zif_gst_constants~lv_srno.
+    ALIASES g_tab_global1 FOR zif_gst_constants~g_tab_global1.
+    ALIASES g_str_global1 FOR zif_gst_constants~g_str_global1.
+    ALIASES g_str_output_auth2 FOR zif_gst_constants~g_str_output_auth2.
+    ALIASES lv_srno_c FOR zif_gst_constants~lv_srno_c.
+    ALIASES g_token FOR zif_gst_constants~g_token.
+    ALIASES g_str_zei_po_link FOR zif_gst_constants~g_str_zei_po_link.
+    ALIASES g_ref_send_data FOR zif_gst_constants~g_ref_send_data.
+    ALIASES gv_err FOR zif_gst_constants~gv_err.
+    ALIASES g_tab_error_ref FOR zif_gst_constants~g_tab_error_ref.
+    ALIASES g_str_error_ref FOR zif_gst_constants~g_str_error_ref.
+    ALIASES g_tab_output_auth3 FOR zif_gst_constants~g_tab_output_auth3.
+    ALIASES g_tab_input_auth3 FOR zif_gst_constants~g_tab_input_auth3.
+    ALIASES g_status FOR zif_gst_constants~g_status.
+    ALIASES g_tab_error FOR zif_gst_constants~g_tab_error.
+    ALIASES g_tab_report FOR zif_gst_constants~g_tab_report.
+    ALIASES g_tab_validations FOR zif_gst_constants~g_tab_validations.
+    ALIASES g_ref_get_data FOR zif_gst_constants~g_ref_get_data.
+    ALIASES lv_num FOR zif_gst_constants~lv_num.
+    ALIASES g_str_error FOR zif_gst_constants~g_str_error.
+    ALIASES g_str_report FOR zif_gst_constants~g_str_report.
+    ALIASES g_tab_irn FOR zif_gst_constants~g_tab_irn.
+    ALIASES g_str_irn FOR zif_gst_constants~g_str_irn.
+    ALIASES g_tab_ewb FOR zif_gst_constants~g_tab_ewb.
+    ALIASES g_tab_val FOR zif_gst_constants~g_tab_val.
+    ALIASES g_str_val FOR zif_gst_constants~g_str_val.
+    ALIASES g_tab_val_error FOR zif_gst_constants~g_tab_val_error.
+    ALIASES g_tab_val_error1 FOR zif_gst_constants~g_tab_val_error1.
+    ALIASES g_str_val_error1 FOR zif_gst_constants~g_str_val_error1.
+    ALIASES g_str_val_error FOR zif_gst_constants~g_str_val_error.
+    ALIASES g_tab_val_error2 FOR zif_gst_constants~g_tab_val_error2.
+    ALIASES g_tab_irn_error FOR zif_gst_constants~g_tab_irn_error.
+    ALIASES g_str_irn_error FOR zif_gst_constants~g_str_irn_error.
+
+    TYPES:
+        ty_t_einv_bcn TYPE STANDARD TABLE OF ycy_i_einv_bcn WITH EMPTY KEY.
+
+
+    METHODS:
+      get_data_fi_posting IMPORTING s_date  TYPE zif_gst_constants~ty_r_date
+                                    s_bukrs TYPE zif_gst_constants~ty_r_doc,
+
+      get_data IMPORTING s_date  TYPE zif_gst_constants~ty_r_date
+                         s_bukrs TYPE zif_gst_constants~ty_r_doc,
+
+      read_variant_variables,
+
+      populate_final_table,
+
+      populate_final_fi,
+
+      cyg_convert IMPORTING s_date  TYPE zif_gst_constants~ty_r_date
+                            s_bukrs TYPE zif_gst_constants~ty_r_doc,
+
+      display_data RETURNING VALUE(result) TYPE ty_t_einv_bcn,
+
+      po_transfer.
+
+    CLASS-METHODS:
+      get_instance
+        RETURNING VALUE(ro_instance) TYPE REF TO ycl_utility_biocon.
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+    CLASS-DATA:
+        go_instance TYPE REF TO ycl_utility_biocon.
+
+
+ENDCLASS.
+
+
+
+CLASS ycl_utility_biocon IMPLEMENTATION.
+  METHOD get_instance.
+    IF go_instance IS NOT BOUND.
+      go_instance = NEW ycl_utility_biocon( ).
+    ENDIF.
+    ro_instance = go_instance.
+  ENDMETHOD.
+
+  METHOD read_variant_variables.
+    REFRESH : gt_tvarvc,
+            gt_doctyp,
+            gt_doctyp_cancel.
+
+    CLEAR: gv_file, gv_timestamp.
+
+    SELECT *
+     FROM tvarvc
+     INTO TABLE gt_tvarvc
+     WHERE name IN (zif_gst_constants~gc_path, zif_gst_constants~gc_doctyp, zif_gst_constants~gc_doctyp_sdfi, zif_gst_constants~gc_doctyp_cancel, zif_gst_constants~gc_advance, zif_gst_constants~gc_sale, zif_gst_constants~gc_disc).
+    DELETE ADJACENT DUPLICATES FROM gt_tvarvc.
+
+    CLEAR gw_sale_cond.
+    gw_sale_cond-sign = zif_gst_constants~gc_i.
+    gw_sale_cond-option = zif_gst_constants~gc_eq.
+
+    CLEAR gw_disc_cond.
+    gw_disc_cond-sign = zif_gst_constants~gc_i.
+    gw_disc_cond-option = zif_gst_constants~gc_eq.
+
+    CLEAR gw_sdfi_blart.
+    gw_sdfi_blart-sign = zif_gst_constants~gc_i.
+    gw_sdfi_blart-option = zif_gst_constants~gc_eq.
+
+    LOOP AT gt_tvarvc INTO gw_tvarvc.
+
+      CASE gw_tvarvc-name.
+        WHEN zif_gst_constants~gc_path.
+          CONCATENATE sy-datum+0(4) '_' sy-datum+4(2) '_' sy-datum+6(2) '_' sy-uzeit+0(2) '_' sy-uzeit+2(2) '_' sy-uzeit+4(2) INTO gv_timestamp.
+
+        WHEN zif_gst_constants~gc_doctyp.
+          CLEAR gw_doctyp.
+          gw_doctyp-fkart = gw_tvarvc-low.
+          CALL FUNCTION 'ISP_CONVERT_FIRSTCHARS_TOUPPER'
+            EXPORTING
+              input_string  = gw_tvarvc-high
+            IMPORTING
+              output_string = gw_doctyp-vtext.
+          APPEND gw_doctyp TO gt_doctyp.
+
+        WHEN zif_gst_constants~gc_doctyp_cancel.
+          CLEAR gw_doctyp_cancel.
+          gw_doctyp_cancel-fkart = gw_tvarvc-low.
+          APPEND gw_doctyp_cancel TO gt_doctyp_cancel.
+
+        WHEN zif_gst_constants~gc_doctyp_sdfi.
+          gw_sdfi_blart-low = gw_tvarvc-low.
+          APPEND gw_sdfi_blart TO rs_sdfi_blart.
+
+        WHEN zif_gst_constants~gc_sale.
+          gw_sale_cond-low = gw_tvarvc-low.
+          APPEND gw_sale_cond TO rs_sale_cond.
+
+        WHEN zif_gst_constants~gc_disc.
+          gw_disc_cond-low = gw_tvarvc-low.
+          APPEND gw_disc_cond TO rs_disc_cond.
+
+        WHEN OTHERS.
+      ENDCASE.
+    ENDLOOP.
+  ENDMETHOD.
+
+  METHOD get_data.
+    DATA : lt_vbpa  TYPE STANDARD TABLE OF tp_vbpa,
+           lw_vbpa  TYPE tp_vbpa,
+           lv_count TYPE i VALUE '0'.
+    FIELD-SYMBOLS: <fs_vbrk> TYPE tp_vbrk.
+
+    REFRESH : gt_vbrk,
+              gt_vbrk1,
+              gt_vbrp,
+              gt_vbrp1,
+              gt_bkpf,
+              gt_bseg,
+              gt_gst,
+              gt_konv,
+              gt_vbfa,
+              gt_t001w,
+              gt_bukrs,
+              gt_adrc.
+
+    CLEAR gv_gjahr.
+
+    SELECT vbeln fkart vbtyp kalsm knumv fkdat gjahr bukrs netwr ernam erdat
+      kunrg sfakn mwsbk fksto bupla waerk vtweg kunag kurrf vkorg xblnr zuonr
+   FROM vbrk
+   INTO TABLE gt_vbrk
+     WHERE fkdat IN s_date
+     "AND vkorg IN s_vkorg
+     AND bukrs IN s_bukrs
+     "AND fkart IN s_fkart
+     "AND vtweg IN s_vtweg
+     "AND vbeln IN s_vbeln
+     .
+
+
+    DELETE gt_vbrk WHERE fksto EQ 'X'.
+
+    DELETE gt_vbrk WHERE vbtyp EQ 'U'.
+
+    CONCATENATE sy-datum sy-uzeit INTO gv_time_st.
+
+    IF gt_vbrk[] IS NOT INITIAL.
+      SORT gt_vbrk BY vbeln.
+
+      SELECT fkart vtext
+        FROM tvfkt
+        INTO TABLE gt_tvfkt
+        FOR ALL ENTRIES IN gt_vbrk
+        WHERE fkart = gt_vbrk-fkart
+          AND spras = 'EN'.
+      SORT gt_tvfkt BY fkart.
+
+      LOOP AT gt_vbrk INTO gw_vbrk.
+        CLEAR gv_gjahr.
+        CALL FUNCTION 'DATE_TO_PERIOD_CONVERT'
+          EXPORTING
+*           i_date  = gw_vbrk-fkdat
+            i_date  = gw_vbrk-erdat
+            i_periv = zif_gst_constants~gc_v3
+          IMPORTING
+            e_gjahr = gv_gjahr.
+        IF sy-subrc = 0.
+          gw_vbrk-gjahr = gv_gjahr.
+          MODIFY gt_vbrk FROM gw_vbrk TRANSPORTING gjahr.
+        ENDIF.
+      ENDLOOP .
+
+      SELECT vbeln parvw kunnr
+        FROM vbpa
+        INTO TABLE gt_vbpa
+        FOR ALL ENTRIES IN gt_vbrk
+        WHERE vbeln = gt_vbrk-vbeln
+          AND ( parvw = zif_gst_constants~gc_re OR parvw = zif_gst_constants~gc_we  ).
+
+      IF sy-subrc = 0.
+        SORT gt_vbpa BY vbeln parvw.
+        gt_vbpa1[] = gt_vbpa[].
+        SORT gt_vbpa1 BY vbeln parvw.
+
+        lt_vbpa[] = gt_vbpa[].
+        DELETE lt_vbpa WHERE parvw NE zif_gst_constants~gc_re.
+        REFRESH gt_fvbpa.
+        LOOP AT lt_vbpa INTO lw_vbpa.
+          READ TABLE gt_vbpa1 INTO gw_vbpa1 WITH KEY vbeln = lw_vbpa-vbeln parvw = zif_gst_constants~gc_we BINARY SEARCH.
+          IF sy-subrc = 0.
+            IF lw_vbpa-kunnr = gw_vbpa1-kunnr.
+              APPEND lw_vbpa TO gt_fvbpa.
+            ELSE.
+              APPEND gw_vbpa1 TO gt_dvbpa.
+              APPEND lw_vbpa TO gt_dvbpa.
+            ENDIF.
+          ENDIF.
+          CLEAR :lw_vbpa,gw_vbpa1.
+        ENDLOOP.
+        FREE : lt_vbpa, lw_vbpa.
+        DELETE ADJACENT DUPLICATES FROM gt_fvbpa COMPARING ALL FIELDS.
+        DELETE gt_vbpa1 WHERE kunnr IS INITIAL.
+        SORT gt_vbpa1 BY kunnr.
+        DELETE ADJACENT DUPLICATES FROM gt_vbpa1 COMPARING kunnr.
+        SELECT kunnr land1 name1 regio brsch stcd3 adrnr
+          FROM kna1
+          INTO TABLE gt_tkna1
+          FOR ALL ENTRIES IN gt_vbpa1
+          WHERE kunnr = gt_vbpa1-kunnr.
+
+*Code Begin By Lakshmi/Iteanz "DR1K952525
+        IF gt_tkna1 IS NOT INITIAL.
+          SELECT * FROM adrc
+            INTO TABLE  gt_adrc_r
+            FOR ALL ENTRIES IN gt_tkna1
+            WHERE addrnumber = gt_tkna1-adrnr.
+        ENDIF.
+*Code Ended By Lakshmi/Iteanz "DR1K952525
+        IF sy-subrc = 0.
+
+          SORT gt_tkna1 BY kunnr.
+
+          LOOP AT gt_dvbpa INTO gw_dvbpa.
+            READ TABLE gt_tkna1 INTO gw_tkna1 WITH KEY kunnr = gw_dvbpa-kunnr BINARY SEARCH.
+            IF sy-subrc = 0.
+              gw_tmp-vbeln = gw_dvbpa-vbeln.
+              gw_tmp-kunnr = gw_dvbpa-kunnr.
+              gw_tmp-stcd3 = gw_tkna1-stcd3.
+              gw_tmp-parvw = gw_dvbpa-parvw.
+              APPEND gw_tmp TO gt_tmp.
+            ENDIF.
+            CLEAR :gw_dvbpa,gw_tkna1,gw_tmp.
+          ENDLOOP.
+
+          LOOP AT gt_fvbpa INTO gw_fvbpa.
+            READ TABLE gt_tkna1 INTO gw_tkna1 WITH KEY kunnr = gw_fvbpa-kunnr BINARY SEARCH. "gw_dvbpa-kunnr BINARY SEARCH.
+            IF sy-subrc = 0.
+              gw_tmp-vbeln = gw_fvbpa-vbeln.
+              gw_tmp-kunnr = gw_fvbpa-kunnr.
+              gw_tmp-stcd3 = gw_tkna1-stcd3.
+              gw_tmp-parvw = gw_fvbpa-parvw.
+              APPEND gw_tmp TO gt_tmp.
+            ENDIF.
+            CLEAR :gw_dvbpa,gw_tkna1,gw_tmp.
+          ENDLOOP.
+        ENDIF.
+        REFRESH gt_vbpa1.
+        DELETE ADJACENT DUPLICATES FROM gt_tmp COMPARING ALL FIELDS.
+        gt_temp[]  = gt_tmp[].
+        SORT gt_tmp BY vbeln.
+        SORT gt_temp BY vbeln parvw.
+        REFRESH gt_tmp2.
+        LOOP AT gt_tmp INTO gw_tmp. "WHERE parvw = gc_we.
+          READ TABLE gt_temp INTO gw_temp WITH KEY vbeln = gw_tmp-vbeln
+                                                   parvw = zif_gst_constants~gc_re BINARY SEARCH.
+          IF sy-subrc  = 0.
+            IF gw_tmp-stcd3+2(12) = gw_temp-stcd3+2(12).
+              gw_tmp2-vbeln = gw_tmp-vbeln.
+              gw_tmp2-kunnr = gw_tmp-kunnr.
+              gw_tmp2-stcd3 = gw_tmp-stcd3.
+              gw_tmp2-parvw = gw_tmp-parvw.
+            ELSE.
+              gw_tmp2-vbeln = gw_tmp-vbeln.
+              gw_tmp2-kunnr = gw_temp-kunnr.
+              gw_tmp2-stcd3 =  gw_temp-stcd3.
+              gw_tmp2-parvw = gw_temp-parvw.
+            ENDIF.
+            APPEND gw_tmp2 TO gt_tmp2.
+          ENDIF.
+
+          CLEAR :gw_tmp2,gw_tmp2,gw_tmp,gw_temp.
+        ENDLOOP.
+      ENDIF.
+      DELETE ADJACENT DUPLICATES FROM gt_tmp2 COMPARING ALL FIELDS.
+      CLEAR: gw_tmp2.
+      LOOP AT gt_fvbpa INTO gw_fvbpa.
+        gw_tmp2-vbeln  = gw_fvbpa-vbeln.
+        gw_tmp2-kunnr = gw_fvbpa-kunnr.
+        gw_tmp2-part  = zif_gst_constants~gc_d .
+        READ TABLE gt_tkna1 INTO gw_tkna1 WITH KEY kunnr = gw_fvbpa-kunnr BINARY SEARCH.
+        IF sy-subrc EQ 0.
+          gw_tmp2-stcd3 = gw_tkna1-stcd3.
+        ENDIF.
+        APPEND gw_tmp2 TO gt_tmp2.
+        CLEAR :gw_tmp2,gw_fvbpa, gw_tkna1.
+      ENDLOOP.
+
+      IF gt_tmp2[] IS NOT INITIAL.
+        IF sy-subrc = 0.
+*        IF gt_d2kna1 IS NOT INITIAL.
+          IF gt_tkna1 IS NOT INITIAL.
+            SELECT spras land1 bland bezei
+              FROM t005u
+              INTO TABLE gt_d2t005u
+              FOR ALL ENTRIES IN gt_tkna1
+              WHERE land1 = gt_tkna1-land1
+              AND bland = gt_tkna1-regio
+              AND spras = sy-langu.
+          ENDIF.
+        ENDIF.
+      ENDIF.
+      LOOP AT gt_vbrk ASSIGNING <fs_vbrk>.
+        <fs_vbrk>-awkey = <fs_vbrk>-vbeln.
+        <fs_vbrk>-zuonr2 = <fs_vbrk>-zuonr.
+      ENDLOOP.
+      SELECT vbeln vgbel posnr fkimg vrkme matnr werks mwsbp aubel
+           aupos lgort vkorg_auft taxm1 kondm netwr gsber
+      FROM vbrp
+      INTO TABLE gt_vbrp
+      FOR ALL ENTRIES IN gt_vbrk
+      WHERE vbeln = gt_vbrk-vbeln
+      "AND werks IN s_werks
+      "AND spart IN s_spart
+      .
+      IF gt_vbrp IS NOT INITIAL .
+        DELETE  gt_vbrp WHERE netwr IS INITIAL.
+      ENDIF.
+      IF sy-subrc = 0.
+        SORT gt_vbrp BY vbeln posnr.
+        SELECT gsber gtext
+          FROM tgsbt
+          INTO TABLE gt_tgsbt
+          FOR ALL ENTRIES IN gt_vbrp
+          WHERE gsber = gt_vbrp-gsber AND spras = 'EN'.
+        SORT gt_tgsbt BY gsber.
+
+        SELECT vbeln auart augru
+          FROM vbak
+          INTO TABLE gt_vbak
+          FOR ALL ENTRIES IN gt_vbrp
+          WHERE vbeln EQ gt_vbrp-aubel.
+        IF sy-subrc EQ 0.
+          SELECT *
+            FROM tvaut
+            INTO TABLE gt_tvaut
+            FOR ALL ENTRIES IN gt_vbak
+            WHERE spras EQ 'EN'
+              AND augru EQ gt_vbak-augru.
+        ENDIF.
+
+        SELECT *
+          FROM mlan
+          APPENDING TABLE gt_mlan
+          FOR ALL ENTRIES IN gt_vbrp
+          WHERE matnr EQ gt_vbrp-matnr
+            AND aland EQ 'IN'.
+
+        SELECT regio werks
+          FROM t001w
+          INTO TABLE gt_t001w_t
+          FOR ALL ENTRIES IN gt_vbrp
+          WHERE werks = gt_vbrp-werks.
+
+        IF gt_t001w_t[] IS NOT INITIAL.
+          SELECT spras land1 bland bezei
+            FROM t005u
+            INTO TABLE gt_t005u
+            FOR ALL ENTRIES IN gt_t001w_t
+            WHERE bland = gt_t001w_t-regio
+              AND spras = zif_gst_constants~gc_en
+              AND land1 = zif_gst_constants~gc_in .
+        ENDIF.
+      ENDIF.
+      REFRESH gt_tmp0.
+      IF gt_vbrp[] IS NOT INITIAL .
+        SORT gt_vbrk BY vbeln.
+        LOOP AT gt_vbrp INTO gw_vbrp .
+          READ TABLE gt_vbrk INTO gw_vbrk WITH KEY vbeln = gw_vbrp-vbeln BINARY SEARCH.
+          IF sy-subrc = 0.
+            gw_tmp0-fkart = gw_vbrk-fkart.
+            MOVE-CORRESPONDING gw_vbrp TO gw_tmp0.
+            APPEND gw_tmp0 TO gt_tmp0.
+            CLEAR gw_tmp0.
+          ENDIF.
+          CLEAR : gw_vbrk,gw_vbrp.
+        ENDLOOP .
+      ENDIF.
+      DELETE ADJACENT DUPLICATES FROM gt_tmp0 COMPARING ALL FIELDS.
+      SORT gt_tmp0 BY vgbel.
+      REFRESH gt_vbrp_f.
+      LOOP AT gt_tmp0 INTO gw_tmp0.
+        IF gw_tmp0-vkorg_auft NE zif_gst_constants~gc_5503.
+          MOVE-CORRESPONDING gw_tmp0 TO gw_vbrp_f.
+          APPEND gw_vbrp_f TO gt_vbrp_f.
+          CLEAR : gw_vbrp_f,gw_tmp0.
+        ELSE.
+          gw_tmp_0 = gw_tmp0 .
+          APPEND gw_tmp_0 TO gt_tmp_0.
+
+          AT END OF vgbel.
+            SORT : gt_tmp_0 BY vgbel vbeln.
+            LOOP AT gt_tmp_0 INTO gw_tmp_0.
+              AT END OF vbeln.
+                lv_count = 1 + lv_count.
+              ENDAT.
+            ENDLOOP.
+            APPEND LINES OF gt_tmp_0 TO gt_tmp_f.
+            CLEAR : gt_tmp_0,lv_count.
+          ENDAT.
+        ENDIF.
+      ENDLOOP.
+      LOOP AT gt_tmp_f INTO gw_tmp_f.
+        MOVE-CORRESPONDING gw_tmp_f TO gw_vbrp_f.
+        APPEND gw_vbrp_f TO gt_vbrp_f.
+        CLEAR gw_vbrp_f.
+      ENDLOOP.
+
+      REFRESH gt_vbrp.
+      gt_vbrp[] = gt_vbrp_f[].
+
+      IF gt_vbrp[] IS NOT INITIAL.
+
+*      SELECT doc_nr shp_bilno shp_bildt
+*        "FROM /obiz/zxp_shphd
+*        INTO TABLE gt_ship_bill
+*        FOR ALL ENTRIES IN gt_vbrp
+*        WHERE doc_nr = gt_vbrp-vbeln.
+
+        SELECT werks lgort kunnr
+          FROM t001l
+          INTO TABLE gt_t001l
+          FOR  ALL ENTRIES IN gt_vbrp
+          WHERE werks = gt_vbrp-werks
+            AND lgort = gt_vbrp-lgort.
+        IF gt_t001l[] IS NOT INITIAL .
+          SELECT kunnr land1 regio name1 brsch
+            FROM kna1
+            INTO TABLE gt_dkna1
+            FOR ALL ENTRIES IN gt_t001l
+            WHERE kunnr = gt_t001l-kunnr.
+          IF gt_dkna1[] IS NOT INITIAL.
+            SELECT spras land1 bland bezei
+              FROM t005u
+              INTO TABLE gt_dt005u
+              FOR ALL ENTRIES IN gt_dkna1
+              WHERE bland = gt_dkna1-regio
+              AND spras = zif_gst_constants~gc_en
+              AND land1 = gt_dkna1-land1."gc_in .
+          ENDIF.
+        ENDIF.
+      ENDIF.
+
+      SELECT bukrs belnr gjahr bldat budat waers awkey xblnr_alt kursf
+        FROM bkpf
+        INTO TABLE gt_bkpf
+        FOR ALL ENTRIES IN gt_vbrk
+        WHERE gjahr = gt_vbrk-gjahr
+          AND blart IN rs_sdfi_blart  "( gc_rv , gc_fn ) "add CR 230817
+          AND awkey = gt_vbrk-awkey.
+
+      IF sy-subrc = 0.
+        SELECT bukrs belnr gjahr buzei buzid koart matnr saknr hkont ktosl
+          FROM bseg
+          INTO TABLE gt_bseg
+          FOR ALL ENTRIES IN gt_bkpf
+         WHERE bukrs = gt_bkpf-bukrs
+           AND belnr = gt_bkpf-belnr
+           AND gjahr = gt_bkpf-gjahr
+           AND matnr NE 'space'.
+      ENDIF.
+      SELECT bukrs branch gstin
+           FROM j_1bbranch
+           INTO TABLE gt_gst
+           FOR ALL ENTRIES IN gt_vbrk
+           WHERE bukrs = gt_vbrk-bukrs
+            AND branch = gt_vbrk-bupla.
+      IF sy-subrc = 0.
+      ENDIF.
+
+      SELECT knumv kposn stunr zaehk kschl kawrt kbetr kpein kntyp kwert sakn1
+        FROM konv
+        INTO TABLE gt_konv
+        FOR ALL ENTRIES IN gt_vbrk
+       WHERE knumv = gt_vbrk-knumv
+        AND kstat <> abap_true. "Added by chandru "DR1K940484
+      IF sy-subrc = 0.
+      ENDIF.
+
+      SELECT vbelv posnv vbeln posnn vbtyp_n vbtyp_v
+        FROM vbfa
+        INTO TABLE gt_vbfa
+        FOR ALL ENTRIES IN gt_vbrk
+        WHERE vbeln = gt_vbrk-vbeln
+        AND vbtyp_v IN (zif_gst_constants~gc_c,zif_gst_constants~gc_j,zif_gst_constants~gc_m).
+      IF sy-subrc = 0.
+        gt_vbfa_c[] = gt_vbfa[].
+        DELETE gt_vbfa_c WHERE vbtyp_v NE zif_gst_constants~gc_c.
+        IF gt_vbfa_c IS NOT INITIAL.
+          SELECT vbeln auart augru
+            FROM vbak
+            APPENDING TABLE gt_vbak
+            FOR ALL ENTRIES IN gt_vbfa_c
+            WHERE vbeln = gt_vbfa_c-vbelv.
+        ENDIF.
+        gt_vbfa_m[] = gt_vbfa[].
+        DELETE gt_vbfa_m WHERE vbtyp_v NE zif_gst_constants~gc_m.
+        IF gt_vbfa_m IS NOT INITIAL.
+          SELECT vbeln fkdat xblnr erdat
+            FROM vbrk
+            INTO TABLE gt_vbrk_cdn
+            FOR ALL ENTRIES IN gt_vbfa_m
+            WHERE vbeln EQ gt_vbfa_m-vbelv.
+        ENDIF.
+        DELETE gt_vbfa WHERE vbtyp_v EQ zif_gst_constants~gc_c.
+        SORT gt_vbfa BY vbelv.
+      ENDIF.
+
+      gt_vbrk1[] = gt_vbrk[].
+      SORT gt_vbrk1 BY bukrs.
+      DELETE ADJACENT DUPLICATES FROM gt_vbrk1 COMPARING bukrs.
+      IF gt_vbrk1[] IS NOT INITIAL.
+        SELECT bukrs
+              adrnr
+          FROM t001
+          INTO CORRESPONDING FIELDS OF TABLE gt_bukrs
+          FOR ALL ENTRIES IN gt_vbrk1
+          WHERE bukrs = gt_vbrk1-bukrs.
+        IF sy-subrc = 0.
+          SORT gt_bukrs BY adrnr.
+        ENDIF.
+        "RANGES: r_rcomp FOR t880-rcomp.
+        DATA:
+          r_rcomp  TYPE RANGE OF t880-rcomp,
+          ls_rcomp LIKE LINE OF r_rcomp.
+        REFRESH r_rcomp.
+
+        LOOP AT gt_vbrk1 INTO gw_vbrk1.
+          CLEAR ls_rcomp.
+          ls_rcomp-sign   = 'I'.
+          ls_rcomp-option = 'EQ'.
+          ls_rcomp-low    = |00{ gw_vbrk1-bukrs }|.
+
+          APPEND ls_rcomp TO r_rcomp.
+        ENDLOOP.
+
+        SORT r_rcomp.
+        DELETE ADJACENT DUPLICATES FROM r_rcomp COMPARING ALL FIELDS.
+
+        SELECT rcomp
+               name1
+        FROM t880
+        INTO TABLE gt_name1
+
+        WHERE rcomp IN r_rcomp.
+
+        SELECT addrnumber
+               name1
+               name2
+               street
+               str_suppl1
+               city1
+               post_code1
+               region
+          FROM adrc
+          INTO TABLE gt_adrc
+          FOR ALL ENTRIES IN gt_bukrs
+          WHERE addrnumber = gt_bukrs-adrnr.
+      ENDIF.
+    ENDIF.
+
+    gt_vbrp1[] = gt_vbrp[].
+    SORT gt_vbrp1 BY matnr.
+    DELETE gt_vbrp1 WHERE matnr IS INITIAL.
+    DELETE ADJACENT DUPLICATES FROM gt_vbrp1 COMPARING matnr.
+    IF gt_vbrp1[] IS NOT INITIAL.
+      SELECT matnr spras maktx
+        FROM makt
+        INTO TABLE gt_makt
+        FOR ALL ENTRIES IN gt_vbrp1
+        WHERE matnr = gt_vbrp1-matnr
+          AND spras = sy-langu.
+      SELECT matnr werks steuc
+        FROM marc
+        INTO TABLE gt_marc
+        FOR ALL ENTRIES IN gt_vbrp1
+        WHERE matnr = gt_vbrp1-matnr.
+      REFRESH gt_vbrp1.
+    ENDIF.
+
+    gt_vbrp1[] = gt_vbrp[].
+    SORT gt_vbrp1 BY werks.
+    DELETE gt_vbrp1 WHERE werks IS INITIAL.
+    DELETE ADJACENT DUPLICATES FROM gt_vbrp1 COMPARING werks.
+    IF gt_vbrp1[] IS NOT INITIAL.
+      SELECT werks name1 regio
+        adrnr "Added By Lakshmi "DR1K952826
+        FROM t001w
+        INTO TABLE gt_t001w
+        FOR ALL ENTRIES IN gt_vbrp1
+        WHERE werks = gt_vbrp1-werks.
+      IF gt_t001w IS NOT INITIAL.
+        SELECT * FROM adrc
+          INTO TABLE  gt_adrc_w
+          FOR ALL ENTRIES IN gt_t001w
+          WHERE addrnumber = gt_t001w-adrnr.
+      ENDIF.
+      REFRESH gt_vbrp1.
+    ENDIF.
+
+    IF gt_tmp2 IS NOT INITIAL.
+      SELECT *
+        FROM knvi
+        INTO TABLE gt_knvi
+        FOR ALL ENTRIES IN gt_tmp2
+        WHERE kunnr = gt_tmp2-kunnr
+          AND aland = zif_gst_constants~gc_in
+          AND tatyp IN ( zif_gst_constants~gc_joig, zif_gst_constants~gc_joi2 ).
+    ENDIF.
+  ENDMETHOD.
+
+  METHOD get_data_fi_posting.
+    DATA : lt_tvarvc TYPE STANDARD TABLE OF tvarvc,
+           lw_tvarvc TYPE tvarvc.
+
+    SELECT *
+      FROM tvarvc
+      INTO TABLE lt_tvarvc
+      WHERE name IN ( zif_gst_constants~gc_fidoctyp, zif_gst_constants~gc_cgst, zif_gst_constants~gc_sgst, zif_gst_constants~gc_igst, zif_gst_constants~gc_ugst ).
+    IF sy-subrc = 0.
+      SORT lt_tvarvc BY name.
+      LOOP AT lt_tvarvc INTO lw_tvarvc.
+        CASE lw_tvarvc-name.
+          WHEN zif_gst_constants~gc_fidoctyp.
+            gw_fidoctype = CORRESPONDING #( lw_tvarvc ).
+            APPEND gw_fidoctype TO gt_fidoctype.
+          WHEN zif_gst_constants~gc_cgst.
+            gw_cgst_n = lw_tvarvc.
+          WHEN zif_gst_constants~gc_sgst.
+            gw_sgst_n = lw_tvarvc.
+          WHEN zif_gst_constants~gc_igst.
+            gw_igst_n = lw_tvarvc.
+          WHEN zif_gst_constants~gc_ugst.
+            gw_ugst_n = lw_tvarvc.
+        ENDCASE.
+        CLEAR lw_tvarvc.
+      ENDLOOP.
+    ENDIF.
+
+
+    LOOP AT gt_fidoctype INTO gw_fidoctype.
+      gw_fidoctype-blart = gw_fidoctype-low.
+      MODIFY gt_fidoctype FROM gw_fidoctype TRANSPORTING blart.
+    ENDLOOP.
+
+    IF gt_fidoctype[] IS NOT INITIAL.
+
+      SELECT bukrs belnr gjahr blart bldat budat xblnr waers xreversal kursf
+        FROM bkpf
+        INTO CORRESPONDING FIELDS OF TABLE gt_bkpf_n
+        FOR ALL ENTRIES IN gt_fidoctype
+        WHERE blart = gt_fidoctype-blart
+        AND bukrs IN s_bukrs
+          AND budat IN s_date.
+
+      CONCATENATE sy-datum sy-uzeit INTO gv_time_st.
+
+      IF  gt_bkpf_n[] IS NOT INITIAL.
+        SELECT bukrs belnr gjahr buzei buzid koart wrbtr hkont kunnr rebzg rebzj matnr menge bupla taxps hsn_sac gsber
+          FROM bseg
+          INTO CORRESPONDING FIELDS OF TABLE gt_bseg_n
+          FOR ALL ENTRIES IN gt_bkpf_n
+          WHERE bukrs = gt_bkpf_n-bukrs
+            AND belnr = gt_bkpf_n-belnr
+            AND gjahr = gt_bkpf_n-gjahr .
+
+        IF sy-subrc EQ 0.
+
+          SELECT gsber gtext
+            FROM tgsbt
+            INTO TABLE gt_tgsbt_n
+            FOR ALL ENTRIES IN gt_bseg_n
+            WHERE gsber = gt_bseg_n-gsber AND spras = 'EN'.
+          SORT gt_tgsbt_n BY gsber.
+
+          SELECT *
+            FROM mlan
+            APPENDING TABLE gt_mlan
+            FOR ALL ENTRIES IN gt_bseg_n
+            WHERE matnr EQ gt_bseg_n-matnr
+              AND aland EQ 'IN'.
+        ENDIF.
+
+        SELECT bukrs butxt adrnr
+          FROM t001
+          INTO TABLE gt_t001_n
+          FOR ALL ENTRIES IN gt_bkpf_n
+          WHERE bukrs = gt_bkpf_n-bukrs.
+        IF gt_t001_n[] IS NOT INITIAL.
+          SELECT addrnumber name1 name2 region
+            FROM adrc
+            INTO TABLE gt_adrc_n
+            FOR ALL ENTRIES IN gt_t001_n
+            WHERE addrnumber = gt_t001_n-adrnr.
+        ENDIF.
+        IF gt_bseg_n[] IS NOT INITIAL.
+          SELECT kunnr land1 regio name1 stcd3 brsch
+            FROM kna1
+            INTO TABLE gt_kna1_n
+            FOR ALL ENTRIES IN gt_bseg_n
+            WHERE kunnr = gt_bseg_n-kunnr.
+
+          IF gt_kna1_n[] IS NOT INITIAL.
+            SELECT spras land1 bland bezei
+              FROM t005u
+              INTO TABLE gt_d2t005u_n
+              FOR ALL ENTRIES IN gt_kna1_n
+              WHERE bland = gt_kna1_n-regio AND spras = zif_gst_constants~gc_en AND land1 = gt_kna1_n-land1.
+          ENDIF.
+
+          SELECT spras land1 steuc text1
+            FROM t604n
+            INTO TABLE gt_t604n
+            FOR ALL ENTRIES IN gt_bseg_n
+            WHERE spras = zif_gst_constants~gc_en
+              AND land1 = zif_gst_constants~gc_in
+              AND steuc = gt_bseg_n-hsn_sac .
+
+          gt_bseg_n2[] = gt_bseg_n[].
+          DELETE gt_bseg_n2 WHERE koart NE zif_gst_constants~gc_d .
+          IF gt_bseg_n2 IS NOT INITIAL.
+            SELECT bukrs branch gstin
+              FROM j_1bbranch
+              INTO TABLE gt_j_1bbranch
+              FOR ALL ENTRIES IN gt_bseg_n2
+              WHERE bukrs = gt_bseg_n2-bukrs
+                AND branch = gt_bseg_n2-bupla .
+          ENDIF.
+
+          SELECT bukrs belnr gjahr buzei fwbas fwste kschl kbetr taxps hkont
+            FROM bset
+            INTO TABLE gt_bset_n
+            FOR ALL ENTRIES IN gt_bseg_n
+            WHERE bukrs = gt_bseg_n-bukrs
+              AND belnr = gt_bseg_n-belnr
+              AND gjahr = gt_bseg_n-gjahr.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+
+  ENDMETHOD.
+
+  METHOD populate_final_table.
+    DATA:
+      lv_idx        TYPE sy-tabix,
+      lv_cancel_ind TYPE xfeld,
+      lv_flag       TYPE flag.
+
+    SORT : gt_vbrk BY vbeln,
+           gt_vbrp BY vbeln posnr,
+           gt_bkpf BY awkey,
+           gt_bseg BY bukrs belnr gjahr buzid koart ktosl,
+           gt_bukrs BY bukrs,
+           gt_adrc  BY addrnumber,
+           gt_gst BY bukrs branch,
+           gt_konv BY knumv kposn,
+           gt_vbfa BY vbeln,
+           gt_makt BY matnr,
+           gt_marc BY matnr werks,
+           gt_t001w BY werks,
+           gt_doctyp BY fkart,
+           gt_t001w_t BY werks,
+           gt_t005u BY bland,
+           gt_t001l BY werks lgort,
+           gt_dkna1 BY kunnr,
+           gt_dt005u BY land1 bland,
+           gt_tmp2 BY vbeln,
+           gt_tkna1 BY kunnr,
+           gt_d2t005u BY land1 bland,
+           gt_t001w BY werks,
+           gt_t005u BY bland,
+           gt_t001l BY werks lgort,
+           gt_dkna1 BY kunnr,
+           gt_dt005u BY bland,
+           gt_doctyp BY fkart,
+           gt_doctyp_cancel BY fkart,
+           gt_mlan BY matnr,
+           gt_vbrk_cdn BY vbeln,
+           gt_vbak BY vbeln,
+           gt_ztmm_migo_sez BY werks,
+           gt_vbfa_c BY vbeln,
+           gt_vbfa_m BY vbeln posnn.
+    DATA : lv_gst TYPE kbetr.
+    REFRESH gt_final.
+    LOOP AT gt_vbrp INTO gw_vbrp.
+      gw_final-posnr = gw_vbrp-posnr.
+      gw_final-matnr = gw_vbrp-matnr.
+      gw_final-fkimg = gw_vbrp-fkimg.
+      gw_final-vrkme = gw_vbrp-vrkme.
+
+      CLEAR gw_unit.
+      READ TABLE gt_unit INTO gw_unit WITH KEY vrkme_sap = gw_final-vrkme.
+      IF sy-subrc EQ 0.
+        gw_final-vrkme = gw_unit-vrkme_trans.
+      ENDIF.
+
+      CLEAR gw_mlan.
+      READ TABLE gt_mlan INTO gw_mlan WITH KEY matnr = gw_final-matnr BINARY SEARCH.
+
+      gw_final-bus_area = gw_vbrp-gsber.
+
+      CLEAR: gw_tgsbt.
+      READ TABLE gt_tgsbt INTO gw_tgsbt WITH KEY gsber = gw_vbrp-gsber BINARY SEARCH.
+      IF sy-subrc = 0.
+        gw_final-bus_area_descr = gw_tgsbt-gtext.
+        CONDENSE gw_final-bus_area_descr.
+      ENDIF.
+
+      CLEAR gw_vbrk.
+      READ TABLE gt_vbrk INTO gw_vbrk WITH KEY vbeln = gw_vbrp-vbeln BINARY SEARCH.
+      IF sy-subrc = 0.
+        gw_final-trans_count = zif_gst_constants~gc_1.
+        gw_final-fkart_1 = gw_vbrk-fkart.
+
+        CLEAR: gw_tvfkt.
+        READ TABLE gt_tvfkt INTO gw_tvfkt WITH KEY fkart = gw_vbrk-fkart BINARY SEARCH.
+        IF sy-subrc = 0.
+          gw_final-doc_descr = gw_tvfkt-vtext.
+          CONDENSE gw_final-doc_descr.
+        ENDIF.
+
+        CLEAR gw_t001w_t.
+        READ TABLE gt_t001w_t INTO gw_t001w_t WITH KEY werks = gw_vbrp-werks BINARY SEARCH.
+        IF sy-subrc = 0.
+
+          IF gw_vbrk-vkorg NE zif_gst_constants~gc_5504 .
+
+            CLEAR: gw_state.
+
+*          read table gt_state into gw_state with key bland = gw_t001w_t-regio binary search.
+            READ TABLE gt_state INTO gw_state WITH KEY bland = gw_t001w_t-regio.
+
+            IF sy-subrc = 0.
+              gw_final-region = gw_state-state.
+              REPLACE ALL OCCURRENCES OF ',' IN gw_final-region WITH space.
+            ELSE.
+              CLEAR gw_t005u.
+              READ TABLE gt_t005u INTO gw_t005u WITH KEY bland = gw_t001w_t-regio BINARY SEARCH.
+              IF sy-subrc = 0.
+                gw_final-region = gw_t005u-bezei.
+                REPLACE ALL OCCURRENCES OF ',' IN gw_final-region WITH space.
+              ENDIF.
+            ENDIF.
+          ELSE.
+
+            CLEAR gw_t001l.
+            READ TABLE gt_t001l INTO gw_t001l WITH KEY werks =  gw_vbrp-werks  lgort = gw_vbrp-lgort BINARY SEARCH.
+            IF sy-subrc = 0.
+
+              CLEAR gw_dkna1.
+              READ TABLE gt_dkna1 INTO gw_dkna1 WITH KEY kunnr = gw_t001l-kunnr BINARY SEARCH.
+              IF sy-subrc = 0.
+
+
+                CLEAR: gw_state.
+                READ TABLE gt_state INTO gw_state WITH KEY bland = gw_dkna1-regio BINARY SEARCH.
+                IF sy-subrc = 0.
+                  gw_final-regio = gw_state-state.
+                  REPLACE ALL OCCURRENCES OF ',' IN gw_final-regio WITH space.
+                ELSE.
+
+                  CLEAR gw_dt005u.
+                  READ TABLE gt_dt005u INTO gw_dt005u WITH KEY land1 = gw_dkna1-land1 bland = gw_dkna1-regio BINARY SEARCH.
+                  IF sy-subrc = 0.
+                    gw_final-region = gw_dt005u-bezei.
+                    REPLACE ALL OCCURRENCES OF ',' IN gw_final-regio WITH space.
+                  ENDIF.
+                ENDIF.
+              ENDIF.
+            ENDIF.
+          ENDIF.
+        ENDIF.
+
+        gw_final-vbeln = gw_vbrk-xblnr.
+        CONDENSE gw_final-vbeln.
+
+        CLEAR gw_vbfa_m.
+        READ TABLE gt_vbfa_m INTO gw_vbfa_m WITH KEY vbeln = gw_vbrp-vbeln " vbeln = gw_vbrk-vbeln
+                                                     posnn = gw_vbrp-posnr BINARY SEARCH. " Code added by chaithanya DR1K945994
+        IF sy-subrc = 0.
+
+          CLEAR gw_vbrk_cdn.
+          READ TABLE gt_vbrk_cdn INTO gw_vbrk_cdn WITH KEY vbeln = gw_vbfa_m-vbelv BINARY SEARCH.
+          IF sy-subrc EQ 0.
+            gw_final-cdn_no = gw_vbrk_cdn-xblnr.
+*          IF gw_vbrk_cdn-fkdat IS NOT INITIAL.
+            IF gw_vbrk_cdn-erdat IS NOT INITIAL.
+              gw_final-cdn_date = gw_vbrk_cdn-erdat.
+*            gw_final-cdn_date = gw_vbrk_cdn-fkdat.
+            ENDIF.
+          ENDIF.
+        ENDIF.
+
+        CLEAR gw_vbak.
+        READ TABLE gt_vbak INTO gw_vbak WITH KEY vbeln = gw_vbrp-aubel BINARY SEARCH.
+        IF sy-subrc EQ 0.
+          CLEAR gw_tvaut.
+          READ TABLE gt_tvaut INTO gw_tvaut WITH KEY augru = gw_vbak-augru.
+          IF sy-subrc EQ 0.
+            gw_final-cdn_reason = gw_tvaut-bezei.
+          ENDIF.
+        ENDIF.
+
+        " For Cancellation Scenario
+        CLEAR: lv_cancel_ind.
+        READ TABLE gt_doctyp_cancel TRANSPORTING NO FIELDS WITH KEY fkart = gw_vbrk-fkart BINARY SEARCH.
+        IF sy-subrc = 0.
+          lv_cancel_ind = abap_true.
+        ENDIF.
+
+        IF gw_vbrk-vbtyp EQ 'S' OR gw_vbrk-vbtyp EQ 'N'.
+          lv_cancel_ind = abap_true.
+        ENDIF.
+
+        CLEAR gw_doctyp.
+        READ TABLE gt_doctyp INTO gw_doctyp WITH KEY fkart = gw_vbrk-fkart BINARY SEARCH.
+        IF sy-subrc = 0.
+          gw_final-fkart = gw_doctyp-vtext.
+        ENDIF.
+
+        IF gw_final-fkart IS INITIAL.
+          CASE gw_vbrk-vbtyp.
+            WHEN '5' OR 'M'.
+              gw_final-fkart = 'Invoice'.
+            WHEN 'S' OR 'N' OR '6' OR 'O'.
+              gw_final-fkart = 'Credit Note'.
+            WHEN 'P'.
+              gw_final-fkart =  'Debit Note'.
+          ENDCASE.
+        ENDIF.
+        gw_final-waers = gw_vbrk-waerk.
+        IF gw_vbrk-waerk NE zif_gst_constants~gc_inr.
+          gw_final-netwr = gw_vbrk-netwr + gw_vbrk-mwsbk.
+          gw_final-netwr = gw_vbrk-kurrf * gw_final-netwr.
+          gw_final-waers  = zif_gst_constants~gc_inr.
+        ELSE.
+          gw_final-netwr = gw_vbrk-netwr + gw_vbrk-mwsbk.
+          gw_final-waers  = zif_gst_constants~gc_inr.
+        ENDIF.
+        gw_final-bukrs = gw_vbrk-bukrs.
+        gw_final-gjahr = gw_vbrk-erdat+0(4).
+        gw_final-month = gw_vbrk-erdat+4(2).
+        gw_final-erdat = gw_vbrk-erdat."lv_date.
+
+        CLEAR gw_bkpf.
+        READ TABLE gt_bkpf INTO gw_bkpf WITH KEY awkey = gw_vbrk-awkey BINARY SEARCH.
+        IF sy-subrc = 0.
+          gw_final-belnr = gw_bkpf-belnr.
+          IF gw_bkpf-bldat IS NOT INITIAL.
+            gw_final-bldat = gw_bkpf-bldat.
+            gw_final-budat = gw_bkpf-budat.
+          ENDIF.
+          gw_final-exchg_rate = gw_bkpf-kursf.
+
+          CLEAR gw_bseg.
+          LOOP AT gt_bseg INTO gw_bseg WHERE bukrs = gw_bkpf-bukrs
+                                         AND belnr = gw_bkpf-belnr
+                                         AND gjahr = gw_bkpf-gjahr
+                                         AND buzid = space
+                                         AND koart = 'S'.
+            IF gw_bseg-hkont+2(1) EQ 5.
+              gw_final-saknr = gw_bseg-hkont.
+              CONDENSE gw_final-saknr.
+              EXIT.
+            ENDIF.
+            CLEAR gw_bseg.
+          ENDLOOP.
+
+          CLEAR gw_bseg.
+          READ TABLE gt_bseg INTO gw_bseg WITH KEY bukrs = gw_bkpf-bukrs
+                                                   belnr = gw_bkpf-belnr
+                                                   gjahr = gw_bkpf-gjahr
+                                                   buzid = 'T'
+                                                   koart = 'S'
+                                                   ktosl = 'JOI'
+                                                   BINARY SEARCH.
+          IF sy-subrc = 0.
+            gw_final-igst_gl = gw_bseg-hkont.
+
+          ELSE.
+            CLEAR gw_bseg.
+            READ TABLE gt_bseg INTO gw_bseg WITH KEY  bukrs = gw_bkpf-bukrs
+                                                      belnr = gw_bkpf-belnr
+                                                      gjahr = gw_bkpf-gjahr
+                                                      buzid = 'T'
+                                                      koart = 'S'
+                                                      ktosl = 'JDI'
+                                                      BINARY SEARCH.
+            IF sy-subrc = 0.
+              gw_final-igst_gl = gw_bseg-hkont.
+            ENDIF.
+
+          ENDIF.
+
+          CLEAR gw_bseg.
+          READ TABLE gt_bseg INTO gw_bseg WITH KEY bukrs = gw_bkpf-bukrs
+                                                   belnr = gw_bkpf-belnr
+                                                   gjahr = gw_bkpf-gjahr
+                                                   buzid = 'T'
+                                                   koart = 'S'
+                                                   ktosl = 'JOC'
+                                                   BINARY SEARCH.
+          IF sy-subrc = 0.
+            gw_final-cgst_gl = gw_bseg-hkont.
+
+          ELSE.
+            CLEAR gw_bseg.
+            READ TABLE gt_bseg INTO gw_bseg WITH KEY  bukrs = gw_bkpf-bukrs
+                                                      belnr = gw_bkpf-belnr
+                                                      gjahr = gw_bkpf-gjahr
+                                                      buzid = 'T'
+                                                      koart = 'S'
+                                                      ktosl = 'JDC'
+                                                      BINARY SEARCH.
+            IF sy-subrc = 0.
+              gw_final-cgst_gl = gw_bseg-hkont.
+            ENDIF.
+
+          ENDIF.
+
+          CLEAR gw_bseg.
+          READ TABLE gt_bseg INTO gw_bseg WITH KEY bukrs = gw_bkpf-bukrs
+                                                   belnr = gw_bkpf-belnr
+                                                   gjahr = gw_bkpf-gjahr
+                                                   buzid = 'T'
+                                                   koart = 'S'
+                                                   ktosl = 'JOS'
+                                                   BINARY SEARCH.
+          IF sy-subrc = 0.
+            gw_final-sgst_gl = gw_bseg-hkont.
+          ELSE.
+            READ TABLE gt_bseg INTO gw_bseg WITH KEY bukrs = gw_bkpf-bukrs
+                                                   belnr = gw_bkpf-belnr
+                                                   gjahr = gw_bkpf-gjahr
+                                                   buzid = 'T'
+                                                   koart = 'S'
+                                                   ktosl = 'JOU'
+                                                   BINARY SEARCH.
+            IF sy-subrc = 0.
+              gw_final-sgst_gl = gw_bseg-hkont.
+
+            ELSE.
+              CLEAR gw_bseg.
+              READ TABLE gt_bseg INTO gw_bseg WITH KEY  bukrs = gw_bkpf-bukrs
+                                                        belnr = gw_bkpf-belnr
+                                                        gjahr = gw_bkpf-gjahr
+                                                        buzid = 'T'
+                                                        koart = 'S'
+                                                        ktosl = 'JDS'
+                                                        BINARY SEARCH.
+              IF sy-subrc = 0.
+                gw_final-sgst_gl = gw_bseg-hkont.
+              ENDIF.
+
+            ENDIF.
+          ENDIF.
+        ELSE.
+          CONTINUE.
+        ENDIF.
+
+        CLEAR gw_tmp2.
+        READ TABLE gt_tmp2 INTO gw_tmp2 WITH KEY vbeln = gw_vbrk-vbeln
+        parvw = zif_gst_constants~gc_re.
+        IF sy-subrc = 0.
+
+          CLEAR gw_tkna1.
+          READ TABLE gt_tkna1 INTO gw_tkna1 WITH KEY kunnr = gw_tmp2-kunnr BINARY SEARCH.      "++PD
+          IF sy-subrc = 0.
+            gw_final-name1 = gw_tkna1-name1.
+            CONDENSE gw_final-name1.
+            REPLACE ALL OCCURRENCES OF ',' IN gw_final-name1 WITH space.
+
+            DATA:v_adrnr_r TYPE vbpa-adrnr.
+            SELECT SINGLE adrnr FROM vbpa INTO v_adrnr_r
+              WHERE vbeln = gw_vbrk-vbeln
+              AND parvw = zif_gst_constants~gc_re.
+            IF sy-subrc = 0.
+              SELECT *
+                 FROM adrc INTO TABLE @DATA(it_recip) WHERE addrnumber = @v_adrnr_r.
+            ENDIF.
+            READ TABLE it_recip INTO DATA(wa_recip) INDEX 1.
+            gw_final-rec_address1 = |{ wa_recip-street } { wa_recip-str_suppl1 }|.
+            CONDENSE gw_final-rec_address1.
+            REPLACE ALL OCCURRENCES OF ',' IN gw_final-rec_address1 WITH space.
+            gw_final-rec_address2 = |{ wa_recip-str_suppl2 } { wa_recip-str_suppl3 }|.
+            CONDENSE gw_final-rec_address2.
+            REPLACE ALL OCCURRENCES OF ',' IN gw_final-rec_address2 WITH space.
+            REPLACE ',' IN gw_final-rec_address2 WITH ' '.
+            gw_final-rec_place  = wa_recip-city1.
+            REPLACE ALL OCCURRENCES OF ',' IN gw_final-rec_place WITH space.
+            gw_final-rec_postal = wa_recip-post_code1.
+            IF wa_recip-country NE 'IN'.
+              gw_final-rec_postal  = '999999'.
+
+            ENDIF.
+            IF gw_final-rec_place IS INITIAL.
+              SELECT SINGLE landx FROM t005t INTO @DATA(lv_landx) WHERE land1 = @wa_recip-country AND spras = 'E'.
+              IF sy-subrc = 0.
+                gw_final-rec_place = lv_landx.
+              ELSE.
+                DATA(lv_country) = |  { wa_recip-country }A |.
+                CONDENSE lv_country.
+                gw_final-rec_place = lv_country.
+              ENDIF.
+            ENDIF.
+
+            IF gw_final-taxability IS INITIAL.
+              IF gw_tkna1-brsch EQ 'Z002'.
+                gw_final-taxability = 'Supply to SEZ'.
+
+              ELSEIF gw_tkna1-brsch EQ 'Z004'.
+                gw_final-taxability = 'Export'.
+              ELSE.
+                CLEAR gw_vbfa_c.
+                READ TABLE gt_vbfa_c INTO gw_vbfa_c WITH KEY vbeln = gw_vbrk-vbeln BINARY SEARCH.
+                IF sy-subrc = 0.
+                  CLEAR gw_vbak.
+                  READ TABLE gt_vbak INTO gw_vbak WITH KEY vbeln = gw_vbfa_c-vbelv BINARY SEARCH.
+                  IF sy-subrc = 0 AND ( gw_vbak-auart = 'ZBO3' OR gw_vbak-auart = 'ZBO8' ) .
+                    gw_final-taxability = 'Deemed Export'.
+                    gw_final-nature_exemp = 'Deemed Export'.
+                  ENDIF.
+                ENDIF.
+              ENDIF.
+            ENDIF.
+
+            CLEAR: gw_state.
+            READ TABLE gt_state INTO gw_state WITH KEY bland = wa_recip-region."gw_tkna1-regio. "Commented by lakshmi/iteanz
+            IF sy-subrc = 0.
+              gw_final-regio = gw_state-state.
+              gw_final-pos_state = gw_state-state.
+            ELSE.
+              SELECT SINGLE bezei FROM t005u
+                INTO gw_final-regio
+                WHERE land1 = wa_recip-country
+                AND bland = wa_recip-region
+                AND spras = zif_gst_constants~gc_en.
+              gw_final-pos_state = gw_final-regio .
+            ENDIF.
+
+            IF gw_tkna1-land1 NE 'IN'.
+              gw_final-regio = 'Others'.
+              gw_final-pos_state = 'Others'.
+            ENDIF.
+
+            gw_final-stcd3 = gw_tmp2-stcd3  .
+            CONDENSE gw_final-stcd3.
+            IF gw_final-stcd3 = ' '.
+              gw_final-stcd3 = 'URP'.
+            ENDIF.
+            gw_final-kunrg = gw_tmp2-kunnr.
+          ENDIF.
+        ENDIF.
+
+        IF gw_final-taxability IS INITIAL.
+          READ TABLE gt_ztmm_migo_sez TRANSPORTING NO FIELDS WITH KEY werks = gw_vbrp-werks BINARY SEARCH.
+          IF sy-subrc = 0.
+            gw_final-taxability = 'Non GST'.
+          ENDIF.
+        ENDIF.
+
+        CLEAR gw_t001w.
+        READ TABLE gt_t001w INTO gw_t001w WITH KEY werks = gw_vbrp-werks BINARY SEARCH.
+        IF sy-subrc = 0.
+          CLEAR: gw_state.
+          READ TABLE gt_state INTO gw_state WITH KEY bland = gw_t001w-regio.
+          IF sy-subrc = 0.
+            gw_final-ship_from_state  = gw_state-state.
+          ELSE.
+            CLEAR gw_t005u.
+            READ TABLE gt_t005u INTO gw_t005u WITH KEY bland = gw_t001w-regio BINARY SEARCH.
+            IF sy-subrc = 0.
+              gw_final-ship_from_state  = gw_t005u-bezei.
+            ENDIF.
+          ENDIF.
+        ENDIF.
+        CLEAR gw_bukrs.
+        READ TABLE gt_name1 INTO gw_name1 WITH KEY rcomp+2(4) = gw_vbrk-bukrs BINARY SEARCH.
+        IF sy-subrc = 0.
+          gw_final-butxt = gw_name1-name1.
+          SHIFT gw_final-butxt RIGHT DELETING TRAILING ' '.
+          CONDENSE gw_final-butxt.
+        ENDIF.
+        CLEAR gw_gst.
+        SELECT SINGLE adrnr FROM vbpa INTO @lv_adrnr
+       WHERE vbeln = @gw_final-belnr
+       AND parvw = @zif_gst_constants~gc_we.
+        IF sy-subrc = 0.
+          SELECT   *
+         FROM adrc INTO TABLE @DATA(it_adrc)
+         WHERE addrnumber = @lv_adrnr.
+        ENDIF.
+        CLEAR gw_t001w.
+        READ TABLE  gt_t001w INTO gw_t001w WITH KEY werks = gw_vbrp-werks.
+        IF sy-subrc = 0.
+          CLEAR gw_adrc_w.
+          READ TABLE gt_adrc_w INTO gw_adrc_w WITH KEY addrnumber = gw_t001w-adrnr.
+          gw_final-street = |{ gw_adrc_w-street } { gw_adrc_w-str_suppl1 }|.
+          CONDENSE  gw_final-street.
+          REPLACE ALL OCCURRENCES OF ',' IN gw_final-street  WITH space.
+          gw_final-str_suppl1 = |{ gw_adrc_w-str_suppl2 } { gw_adrc_w-str_suppl3 }|.
+          CONDENSE gw_final-str_suppl1.
+          REPLACE ALL OCCURRENCES OF ',' IN gw_final-str_suppl1 WITH space.
+          gw_final-city1  = gw_adrc_w-city1.
+          gw_final-post_code1 = gw_adrc_w-post_code1.
+          IF gw_final-city1 IS INITIAL.
+            SELECT SINGLE bezei FROM t005u
+              INTO gw_final-city1 WHERE spras = 'EN'
+              AND land1 = gw_adrc_w-country
+              AND bland = gw_t001w-regio.
+          ENDIF.
+        ENDIF.
+        CLEAR v_adrnr.
+        SELECT SINGLE adrnr FROM vbpa INTO @v_adrnr
+          WHERE vbeln = @gw_vbrk-vbeln
+          AND parvw = @zif_gst_constants~gc_we.
+        CLEAR v_adrnr_re.
+        SELECT SINGLE adrnr FROM vbpa INTO @v_adrnr_re
+          WHERE vbeln = @gw_vbrk-vbeln
+          AND parvw = @zif_gst_constants~gc_re .
+        IF v_adrnr <> v_adrnr_re.
+          IF sy-subrc = 0.
+            SELECT *
+               FROM adrc INTO TABLE @DATA(it_consignee) WHERE addrnumber = @v_adrnr.
+            READ TABLE it_consignee INTO DATA(wa_consignee) INDEX 1.
+            IF sy-subrc = 0.
+              gw_final-consignee = wa_consignee-name1.
+              gw_final-consignee_name = wa_consignee-street.
+              gw_final-consignee_name1 = wa_consignee-str_suppl1.
+              gw_final-consignee_city = wa_consignee-city1.
+              gw_final-consignee_pin = wa_consignee-post_code1.
+              REPLACE ALL OCCURRENCES OF ',' IN gw_final-consignee WITH space.
+              REPLACE ALL OCCURRENCES OF ',' IN gw_final-consignee_name WITH space.
+              REPLACE ALL OCCURRENCES OF ',' IN gw_final-consignee_name1 WITH space.
+              REPLACE ALL OCCURRENCES OF ',' IN gw_final-consignee_city WITH space.
+              REPLACE ALL OCCURRENCES OF ',' IN gw_final-consignee_pin WITH space.
+              CLEAR: gw_state.
+              READ TABLE gt_state INTO gw_state WITH KEY bland = wa_consignee-region."gw_tkna1-regio.
+              IF sy-subrc = 0.
+                gw_final-ship_to_state = gw_state-state.
+              ELSE.
+                SELECT SINGLE bezei FROM t005u
+                   INTO gw_final-ship_to_state
+                   WHERE land1 = wa_consignee-country
+                   AND bland = wa_consignee-region
+                   AND spras = sy-langu.
+              ENDIF.
+              IF gw_final-ship_to_state IS INITIAL.
+                DATA(lv_country_s) = |  { wa_consignee-country }A |.
+                CONDENSE lv_country_s.
+                gw_final-ship_to_state = lv_country_s.
+              ENDIF.
+              IF gw_tkna1-land1 NE 'IN'.
+                gw_final-ship_to_state = 'Others'.
+              ENDIF.
+              REPLACE ALL OCCURRENCES OF ',' IN gw_final-ship_to_state WITH space.
+            ENDIF.
+          ENDIF.
+        ENDIF.
+        READ TABLE gt_gst INTO gw_gst WITH KEY bukrs = gw_vbrk-bukrs
+                                            branch = gw_vbrk-bupla BINARY SEARCH.
+        IF sy-subrc = 0.
+          gw_final-gstin = gw_gst-gstin.
+          CONDENSE gw_final-gstin.
+        ENDIF.
+
+        IF gw_final-gstin IS INITIAL.
+          gw_final-rev_charge = zif_gst_constants~gc_y.
+        ELSE.
+          gw_final-rev_charge = space.
+        ENDIF.
+        CLEAR : gw_konv, lv_idx.
+        READ TABLE gt_konv INTO gw_konv WITH KEY knumv = gw_vbrk-knumv
+                                                 kposn = gw_vbrp-posnr BINARY SEARCH.
+        IF sy-subrc = 0.
+          lv_idx = sy-tabix.
+
+          CLEAR gw_konv.
+          LOOP AT gt_konv INTO gw_konv FROM lv_idx. "WHERE knumv = gw_vbrk-knumv
+            "AND kposn = gw_vbrp-posnr.
+            IF gw_konv-knumv NE gw_vbrk-knumv OR gw_konv-kposn NE gw_vbrp-posnr.
+              EXIT.
+            ENDIF.
+*          IF gw_konv-kntyp = 'D'.
+            IF gw_konv-kschl = 'JOIG' OR gw_konv-kschl = 'JOCG' OR gw_konv-kschl = zif_gst_constants~gc_joi2.
+              gw_final-taxable_val = gw_konv-kawrt.
+
+              IF gw_konv-kschl = zif_gst_constants~gc_joi2 AND gw_final-igst_gl IS INITIAL.
+                gw_final-igst_gl = gw_konv-sakn1.
+              ENDIF.
+            ENDIF.
+
+            IF rs_sale_cond IS NOT INITIAL AND gw_konv-kschl IN rs_sale_cond.
+*            gw_final-val_bef_disc = gw_final-val_bef_disc + gw_konv-kwert. "Commented y Lakshmi/Iteanz
+            ELSEIF rs_disc_cond IS NOT INITIAL AND gw_konv-kschl IN rs_disc_cond.
+              gw_final-discount = gw_final-discount + gw_konv-kwert.
+            ENDIF.
+            CASE gw_konv-kschl.
+              WHEN zif_gst_constants~gc_jvat.
+                gw_final-vat = gw_konv-kwert.
+              WHEN zif_gst_constants~gc_jcst.
+                gw_final-c_excise = gw_konv-kwert.
+              WHEN zif_gst_constants~gc_jlst.
+                gw_final-s_excise = gw_konv-kwert.
+
+              WHEN zif_gst_constants~gc_joi2.
+                gw_final-igst_rate = gw_konv-kbetr / 10.
+                gw_final-igst_amt = gw_konv-kwert.
+              WHEN zif_gst_constants~gc_joig.
+
+                gw_final-igst_rate = gw_konv-kbetr / 10.
+                gw_final-igst_amt = gw_konv-kwert.
+              WHEN zif_gst_constants~gc_jocg.
+
+                gw_final-cgst_rate = gw_konv-kbetr / 10.
+                gw_final-cgst_amt = gw_konv-kwert.
+              WHEN zif_gst_constants~gc_josg OR zif_gst_constants~gc_joug.
+
+                gw_final-sgst_utgst_rate = gw_konv-kbetr / 10.
+                gw_final-sgst_utgst_amt = gw_konv-kwert.
+              WHEN zif_gst_constants~gc_jecs OR zif_gst_constants~gc_jhcs.
+
+                gw_final-cess_rate = gw_konv-kbetr / 10.
+                gw_final-cess_amt = gw_konv-kwert.
+              WHEN zif_gst_constants~gc_jcos.
+                gw_final-cess_rate = gw_konv-kbetr / 10.
+                gw_final-cess_amt = gw_konv-kwert.
+              WHEN zif_gst_constants~gc_jtc1.
+
+                gw_final-jtc1_amt = gw_konv-kwert.
+            ENDCASE.
+            CLEAR gw_konv.
+          ENDLOOP.
+          CLEAR lv_flag.
+          IF ( gw_vbrk-vbtyp EQ '6' OR gw_vbrk-vbtyp EQ 'O' ).
+*          lv_flag = abap_true.
+            lv_flag = abap_false.
+          ENDIF.
+          IF ( gw_vbrk-fksto IS INITIAL AND gw_vbrk-sfakn IS NOT INITIAL ).
+            IF gw_vbrk-vbtyp NE 'S'.
+*            lv_flag = abap_true.
+              lv_flag = abap_false.
+            ENDIF.
+          ENDIF.
+          IF lv_flag EQ abap_true.
+            gw_final-fkimg = 0 - gw_final-fkimg.    " add MS
+            gw_final-val_bef_disc = 0 - gw_final-val_bef_disc.
+            gw_final-discount = 0 - gw_final-discount.
+            gw_final-val_aft_disc = 0 - gw_final-val_aft_disc.
+            gw_final-vat = 0 - gw_final-vat.
+            gw_final-c_excise = 0 - gw_final-c_excise.
+            gw_final-s_excise = 0 - gw_final-s_excise.
+            gw_final-taxable_val = 0 - gw_final-taxable_val.
+            gw_final-igst_amt = 0 - gw_final-igst_amt.
+            gw_final-cgst_amt = 0 - gw_final-cgst_amt.
+            gw_final-sgst_utgst_amt = 0 - gw_final-sgst_utgst_amt.
+            gw_final-cess_amt = 0 - gw_final-cess_amt.
+*          gw_final-ugst_amt = 0 - gw_final-ugst_amt.
+            gw_final-cess_amt = 0 - gw_final-cess_amt.
+          ENDIF.
+        ENDIF.
+        IF gw_final-taxable_val IS INITIAL OR gw_final-taxable_val = 0. " gc_zero. "Changed by chandru "DR1K939305 "DR1K939327
+          "Begin of changes by chandru "DR1K940587
+          IF lv_flag = abap_true.
+            gw_final-taxable_val = 0 - gw_vbrp-netwr.
+          ELSE.
+            gw_final-taxable_val = gw_vbrp-netwr.
+          ENDIF.
+          "End of changes by chandru "DR1K940587
+        ENDIF.
+
+        IF gw_vbrk-waerk NE zif_gst_constants~gc_inr.
+          gw_final-taxable_val = gw_vbrk-kurrf * gw_final-taxable_val.
+          gw_final-igst_amt = gw_vbrk-kurrf * gw_final-igst_amt.
+          gw_final-cgst_amt = gw_vbrk-kurrf * gw_final-cgst_amt.
+          gw_final-sgst_utgst_amt = gw_vbrk-kurrf * gw_final-sgst_utgst_amt.
+          gw_final-cess_amt = gw_vbrk-kurrf * gw_final-cess_amt.
+        ENDIF.
+
+        IF gw_final-taxability IS INITIAL.
+          IF gw_final-igst_rate IS INITIAL AND gw_final-cgst_rate IS INITIAL AND gw_final-sgst_utgst_rate IS INITIAL.
+            IF gw_mlan-taxm8 EQ '1'. "taxim EQ '1'.
+              gw_final-taxability = 'Exempted'.
+            ELSEIF gw_mlan-taxm8 EQ '2'. "taxim EQ '2'.
+              gw_final-taxability = 'Non GST'.
+            ELSE.
+              gw_final-taxability = zif_gst_constants~gc_nil.
+            ENDIF.
+          ELSE.
+            gw_final-taxability = zif_gst_constants~gc_taxable.
+          ENDIF.
+
+          CLEAR gw_knvi.
+          READ TABLE gt_knvi INTO gw_knvi WITH KEY kunnr = gw_final-kunrg BINARY SEARCH.
+          "IF gw_vbrk-fkart = gc_zexp AND lv_kunnr IS INITIAL.
+          IF gw_vbrk-fkart = zif_gst_constants~gc_zexp AND gw_knvi-kunnr IS INITIAL.
+            gw_final-taxability = 'Export'.
+          ENDIF.
+        ENDIF.
+      ENDIF.
+      gw_final-val_bef_disc = gw_final-taxable_val. "Added by Lakshmi/Iteanz
+      gw_final-val_aft_disc = gw_final-taxable_val. "Added by Lakshmi/Iteanz
+      CLEAR gw_makt.
+      READ TABLE gt_makt INTO gw_makt WITH KEY matnr = gw_vbrp-matnr BINARY SEARCH.
+      IF sy-subrc = 0.
+        gw_final-maktx = gw_makt-maktx.
+        CONDENSE gw_final-maktx.
+*      gw_final-category = gc_g.
+*    ELSE.
+*      gw_final-category = gc_s.
+      ENDIF.
+      DATA:li_steuc TYPE  efg_ranges,
+           lt_steuc LIKE TABLE OF li_steuc.
+      CLEAR gw_marc.
+      READ TABLE gt_marc INTO gw_marc WITH KEY matnr = gw_vbrp-matnr
+                                               werks = gw_vbrp-werks
+                                               BINARY SEARCH.
+      IF sy-subrc = 0.
+
+        gw_final-steuc = gw_marc-steuc.
+        gw_final-steuc = gw_final-steuc(8).
+        IF gw_final-steuc(2) EQ '99'.
+          gw_final-category = 'S'.
+        ELSE.
+          gw_final-category = 'G'.
+        ENDIF.
+      ENDIF.
+
+      IF gw_final-taxability = 'Supply to SEZ' OR gw_final-taxability = 'Export'.
+        gw_final-supp_type = zif_gst_constants~gc_inter_state.
+      ELSE.
+        IF gw_final-ship_from_state IS NOT INITIAL AND gw_final-ship_to_state IS NOT INITIAL.
+          IF gw_final-ship_from_state = gw_final-ship_to_state.
+            gw_final-supp_type = zif_gst_constants~gc_intra_state.
+          ELSE.
+            gw_final-supp_type = zif_gst_constants~gc_inter_state.
+          ENDIF.
+        ENDIF.
+        IF gw_vbrk-fkart = zif_gst_constants~gc_zexp OR gw_vbrk-kalsm = zif_gst_constants~gc_zexbnd.
+          gw_final-supp_type = zif_gst_constants~gc_inter_state.
+        ENDIF.
+      ENDIF.
+
+      IF gw_final-taxability = 'Export'.
+        gw_final-nat_recpnt = zif_gst_constants~gc_unregistered .
+      ELSE.
+        IF gw_final-stcd3 IS NOT INITIAL.
+          gw_final-nat_recpnt = zif_gst_constants~gc_registered.
+        ELSE.
+          gw_final-nat_recpnt = zif_gst_constants~gc_unregistered .
+        ENDIF.
+      ENDIF.
+
+      lv_igst_rate2 = gw_final-igst_rate.
+      IF lv_igst_rate2 = 0.
+        CLEAR gw_final-igst_rate.
+      ENDIF.
+      IF gw_final-igst_rate  IS NOT INITIAL.
+        gw_final-tot_gst  = gw_final-igst_rate.
+      ELSE.
+        gw_final-tot_gst  = gw_final-cgst_rate + gw_final-sgst_utgst_rate.
+        IF lv_igst_rate2 = 0.
+          gw_final-igst_rate = lv_igst_rate2.
+          CLEAR: lv_igst_rate2.
+        ENDIF.
+      ENDIF.
+
+      gw_final-werks = gw_vbrp-werks.
+      gw_final-vbeln_t = gw_vbrp-vbeln.
+
+      IF gw_final-igst_amt IS INITIAL.
+        CLEAR gw_final-igst_rate.
+      ENDIF.
+
+      IF gw_final-cgst_amt IS INITIAL.
+        CLEAR gw_final-cgst_rate.
+      ENDIF.
+
+      IF gw_final-sgst_utgst_amt IS INITIAL.
+        CLEAR gw_final-sgst_utgst_rate.
+      ENDIF.
+      IF gw_final-igst_amt IS INITIAL AND gw_final-cgst_amt IS INITIAL AND gw_final-sgst_utgst_amt IS INITIAL.
+        CLEAR gw_final-tot_gst.
+      ENDIF.
+      IF gw_final-steuc IS INITIAL.
+        CLEAR gw_final-maktx.
+      ENDIF.
+
+      IF gw_final-cdn_no IS INITIAL.
+        CLEAR gw_final-cdn_date.
+      ENDIF.
+
+      IF gw_final-fkimg NE 0 AND gw_final-taxable_val EQ 0.
+      ENDIF.
+      IF gw_final-taxability = 'Export'.
+        CLEAR gw_ship_bill.
+        READ TABLE gt_ship_bill INTO gw_ship_bill WITH KEY doc_nr = gw_final-vbeln_t.
+        IF sy-subrc = 0.
+          gw_final-ship_bill = gw_ship_bill-shp_bilno.
+          IF gw_ship_bill-shp_bildt IS NOT INITIAL.
+            gw_final-ship_bill_date = gw_ship_bill-shp_bildt.
+          ENDIF.
+        ENDIF.
+        gw_final-regio = 'Others'.
+        gw_final-pos_state = 'Others'.
+      ENDIF.
+      CLEAR : lv_gst.
+      IF gw_final-taxability = 'Supply to SEZ'.
+        CONDENSE gw_final-igst_amt.
+        lv_gst = gw_final-igst_amt.
+        IF lv_gst IS INITIAL.
+          gw_final-supply_type_code = 'SEZWOP'.
+        ELSE.
+          gw_final-supply_type_code = 'SEZWP'.
+        ENDIF.
+      ENDIF.
+      CLEAR : lv_gst.
+      IF gw_final-taxability = 'Export'.
+        CONDENSE gw_final-igst_amt.
+        lv_gst = gw_final-igst_amt.
+        IF lv_gst IS INITIAL.
+          gw_final-supply_type_code = 'EXPWOP'.
+        ELSE.
+          gw_final-supply_type_code = 'EXPWP'.
+        ENDIF.
+
+        gw_final-regio = '96'.
+        gw_final-pos_state = '96'.
+      ENDIF.
+      IF gw_final-taxability = 'Deemed Export'.
+        gw_final-supply_type_code = 'DEXP'.
+      ENDIF.
+      DATA:lv_land1 TYPE land1.
+
+      IF gw_final-taxability <> 'Supply to SEZ' AND gw_final-taxability <> 'Export' AND gw_final-taxability <> 'Deemed Export'."Added by Lakshmi/Iteanz
+        SELECT SINGLE land1 FROM kna1 INTO lv_land1 WHERE kunnr = gw_final-kunrg.
+        IF lv_land1 = 'IN'.
+          IF gw_final-stcd3 IS INITIAL.
+            gw_final-supply_type_code = 'B2C'.
+          ELSEIF gw_final-stcd3 IS NOT INITIAL.
+            gw_final-supply_type_code = 'B2B'.
+          ENDIF.
+        ENDIF.
+      ENDIF.
+      IF lv_land1 = 'IN'.
+        READ TABLE gt_vbrk INTO gw_vbrk WITH KEY vbeln = gw_final-vbeln.
+        IF gw_final-stcd3 IS NOT INITIAL AND  gw_vbrk-vtweg <> '50'.
+          gw_final-supply_type_code1 = 'B2B'.
+        ELSE.
+          IF gw_vbrk-vtweg = '50'.
+            gw_final-supply_type_code1 = 'B2G'.
+          ENDIF.
+        ENDIF.
+      ENDIF.
+      IF lv_land1 = 'IN' AND gw_final-stcd3 IS INITIAL.
+        gw_final-supply_type_code1 = 'B2C'.
+      ENDIF.
+
+      IF gw_final-taxability = 'Non GST'.
+        CLEAR gw_final-taxability.
+      ENDIF.
+      IF NOT gw_final-val_bef_disc IS INITIAL.
+        lv_per_unit = gw_final-val_bef_disc / gw_final-fkimg.
+        gw_final-per_unit = lv_per_unit.
+      ENDIF.
+      gw_final-line_total = gw_final-taxable_val + gw_final-igst_amt + gw_final-cgst_amt + gw_final-cess_amt + gw_final-sgst_utgst_amt.
+      IF gw_final-taxability IS INITIAL.
+        gw_final-taxability = zif_gst_constants~gc_taxable.
+      ENDIF.
+      CONDENSE: gw_final-fkart,
+               gw_final-nat_recpnt,
+               gw_final-stcd3,
+               gw_final-regio,
+               gw_final-name1,
+               gw_final-vbeln,
+               gw_final-steuc,
+               gw_final-maktx,
+               gw_final-waers,
+               gw_final-vrkme,
+               gw_final-cdn_date,
+               gw_final-transporter,
+               gw_final-gstin_e_com,
+               gw_final-pos_state,
+               gw_final-cdn_reason,
+               gw_final-doc_descr,
+               gw_final-ship_bill,
+               gw_final-ship_bill_date,
+               gw_final-bus_area_descr,
+               gw_final-cgst_gl,
+               gw_final-sgst_gl,
+               gw_final-igst_gl,
+               gw_final-belnr,
+               gw_final-bldat.
+
+      APPEND gw_final TO gt_final.
+      CLEAR : gw_final, gw_vbrp.
+
+    ENDLOOP.
+
+    LOOP AT gt_final INTO gw_final .
+      MOVE-CORRESPONDING gw_final TO gw_final3.
+      APPEND gw_final3 TO gt_final3.
+      CLEAR gw_final3.
+    ENDLOOP.
+    DATA:lv_invval TYPE string,
+         lv_kwert  TYPE konv-kwert.
+    LOOP AT gt_final INTO gw_final .
+      CLEAR  gw_vbrk.
+      READ TABLE gt_vbrk INTO gw_vbrk WITH KEY xblnr = gw_final-vbeln.
+      CLEAR lv_kwert.
+
+      SELECT SUM( kwert )
+          FROM konv INTO lv_kwert WHERE kschl = 'JTC1'
+          AND knumv = gw_vbrk-knumv .
+      CLEAR lv_invval.
+
+      IF gw_final-taxability = 'Export' OR
+         gw_final-taxability = 'Supply to SEZ'.
+        LOOP AT gt_final3 INTO gw_final3 WHERE vbeln = gw_final-vbeln.
+          lv_invval = lv_invval + gw_final3-line_total.
+        ENDLOOP.
+        gw_final-netwr = lv_invval.
+        MODIFY gt_final FROM gw_final TRANSPORTING netwr.
+      ELSE.
+        IF gw_final-waers = 'INR'.
+          gw_final-netwr = gw_final-netwr - lv_kwert .
+        ELSE.
+          gw_final-netwr = gw_final-netwr.
+        ENDIF.
+        MODIFY gt_final FROM gw_final TRANSPORTING netwr.
+      ENDIF.
+    ENDLOOP.
+    DELETE gt_final WHERE fkimg IS INITIAL.
+
+  ENDMETHOD.
+
+
+  METHOD populate_final_fi.
+    CLEAR: gt_bseg_n2.
+    gt_bseg_n2[] = gt_bseg_n[].
+
+    SORT:
+    gt_bseg_n2 BY bukrs belnr gjahr koart,
+    gt_t604n BY spras land1 steuc,
+    gt_bkpf_n BY bukrs belnr gjahr,
+    gt_t001_n BY bukrs,
+    gt_adrc_n BY addrnumber,
+    gt_kna1_n BY kunnr,
+    gt_d2t005u_n BY land1 bland,
+    gt_j_1bbranch BY bukrs branch,
+    gt_fidoctype BY blart.
+
+    LOOP AT gt_bseg_n INTO gw_bseg_n .
+      gw_final2-bukrs = gw_bseg_n-bukrs.
+      gw_final2-belnr = gw_bseg_n-belnr.
+      gw_final2-gjahr = gw_bseg_n-gjahr .
+      gw_final2-saknr = gw_bseg_n-hkont.
+      gw_final2-bus_area = gw_bseg_n-gsber.
+
+      CLEAR: gw_tgsbt_n.
+      READ TABLE gt_tgsbt_n INTO gw_tgsbt_n WITH KEY gsber = gw_bseg_n-gsber BINARY SEARCH.
+      IF sy-subrc = 0.
+        gw_final2-bus_area_descr = gw_tgsbt_n-gtext.
+        CONDENSE gw_final2-bus_area_descr.
+      ENDIF.
+
+      CLEAR gw_bseg_n2.
+      READ TABLE gt_bseg_n2 INTO gw_bseg_n2 WITH KEY bukrs = gw_bseg_n-bukrs
+                                                     belnr = gw_bseg_n-belnr
+                                                     gjahr = gw_bseg_n-gjahr
+                                                     koart = zif_gst_constants~gc_d BINARY SEARCH.
+      IF sy-subrc = 0.
+        gw_final2-cdn_no = gw_bseg_n2-rebzg.
+        gw_final2-kunrg = gw_bseg_n2-kunnr.
+        gw_final2-netwr = gw_bseg_n2-wrbtr.
+      ENDIF.
+
+      gw_final2-posnr = gw_bseg_n-buzei.
+      gw_final2-matnr = gw_bseg_n-matnr.
+      gw_final2-fkimg = gw_bseg_n-menge .
+      gw_final2-steuc = gw_bseg_n-hsn_sac.
+      IF gw_final2-steuc(2) EQ '99'.
+        gw_final2-category = 'S'.
+      ELSE.
+        gw_final2-category = 'G'.
+      ENDIF.
+
+      CLEAR gw_t604n.
+      READ TABLE gt_t604n INTO gw_t604n WITH KEY spras = zif_gst_constants~gc_en
+                                                 land1 = zif_gst_constants~gc_in
+                                                 steuc = gw_bseg_n-hsn_sac BINARY SEARCH.
+      IF sy-subrc = 0.
+        gw_final2-maktx = gw_t604n-text1.
+        CONDENSE gw_final2-maktx.
+      ENDIF.
+
+      CLEAR gw_bset_n.
+      LOOP AT gt_bset_n INTO gw_bset_n WHERE bukrs = gw_bseg_n-bukrs
+                                        AND  belnr = gw_bseg_n-belnr
+                                        AND  gjahr = gw_bseg_n-gjahr
+                                        AND  taxps = gw_bseg_n-taxps.
+
+        gw_final2-taxable_val = gw_bset_n-fwbas.
+        CASE gw_bset_n-kschl.
+          WHEN gw_cgst_n-low.
+            gw_final2-cgst_gl = gw_bset_n-hkont.
+            gw_final2-cgst_rate = ( gw_bset_n-kbetr / 10 ) .
+            gw_final2-cgst_amt  = gw_bset_n-fwste .
+          WHEN gw_sgst_n-low.
+            gw_final2-sgst_gl = gw_bset_n-hkont.
+            gw_final2-sgst_utgst_rate = gw_final2-sgst_utgst_rate + ( gw_bset_n-kbetr / 10 ) .
+            gw_final2-sgst_utgst_amt  = gw_final2-sgst_utgst_amt + gw_bset_n-fwste .
+          WHEN gw_igst_n-low.
+            gw_final2-igst_gl = gw_bset_n-hkont.
+            gw_final2-igst_rate = ( gw_bset_n-kbetr / 10 ) .
+            gw_final2-igst_amt  = gw_bset_n-fwste .
+          WHEN gw_ugst_n-low.
+            gw_final2-sgst_gl = gw_bset_n-hkont.
+            gw_final2-sgst_utgst_rate = gw_final2-sgst_utgst_rate + ( gw_bset_n-kbetr / 10 ) .
+            gw_final2-sgst_utgst_amt  = gw_final2-sgst_utgst_amt + gw_bset_n-fwste .
+        ENDCASE.
+        CLEAR gw_bset_n.
+      ENDLOOP.
+
+      IF gw_final2-igst_rate IS INITIAL AND gw_final2-cgst_rate IS INITIAL AND gw_final2-sgst_utgst_rate IS INITIAL.
+        IF gw_mlan-taxm8 EQ '1'. "taxim EQ '1'.
+          gw_final2-taxability = 'Exempted'.
+        ELSEIF gw_mlan-taxm8 EQ '2'. "taxim EQ '2'.
+          gw_final2-taxability = 'Non GST'.
+        ELSE.
+          gw_final2-taxability = zif_gst_constants~gc_nil.
+        ENDIF.
+      ELSE.
+        gw_final2-taxability = zif_gst_constants~gc_taxable.
+      ENDIF.
+
+
+      CLEAR gw_bkpf_n.
+      READ TABLE gt_bkpf_n INTO gw_bkpf_n WITH KEY bukrs = gw_bseg_n-bukrs
+                                                   belnr = gw_bseg_n-belnr
+                                                   gjahr = gw_bseg_n-gjahr BINARY SEARCH.
+      IF sy-subrc = 0.
+        gw_final2-exchg_rate = gw_bkpf_n-kursf.
+        gw_final2-month = gw_bkpf_n-budat+4(2).
+        IF gw_bkpf_n-bldat IS NOT INITIAL.
+          gw_final2-bldat = gw_bkpf_n-bldat.
+        ENDIF.
+        gw_final2-waers = gw_bkpf_n-waers.
+
+        CLEAR gw_fidoctype.
+        READ TABLE gt_fidoctype INTO gw_fidoctype WITH KEY blart = gw_bkpf_n-blart BINARY SEARCH.
+        IF sy-subrc = 0.
+          gw_final2-fkart = gw_fidoctype-high.
+        ENDIF.
+
+        gw_final2-vbeln  = gw_bkpf_n-xblnr.       "belnr.
+        CONDENSE gw_final2-vbeln.
+
+        gw_final2-erdat  = gw_bkpf_n-budat.
+
+        CLEAR gw_t001_n.
+        READ TABLE gt_t001_n INTO gw_t001_n WITH KEY bukrs = gw_bkpf_n-bukrs BINARY SEARCH.
+        IF sy-subrc = 0.
+          gw_final2-butxt = gw_t001_n-butxt .
+          CONDENSE gw_final2-butxt.
+
+          CLEAR: gw_adrc_n.
+          READ TABLE gt_adrc_n INTO gw_adrc_n WITH KEY addrnumber = gw_t001_n-adrnr BINARY SEARCH.
+          IF sy-subrc = 0.
+
+            CLEAR: gw_state.
+            READ TABLE gt_state INTO gw_state WITH KEY bland = gw_adrc_n-region.
+            IF sy-subrc = 0.
+              gw_final2-region = gw_state-state.
+            ELSE.
+              gw_final2-region = gw_adrc_n-region.
+            ENDIF.
+          ENDIF.
+        ENDIF.
+        IF  gw_bkpf_n-xreversal = zif_gst_constants~gc_1 OR gw_bkpf_n-xreversal = zif_gst_constants~gc_2.
+          gw_final2-cancel = zif_gst_constants~gc_y.
+        ENDIF.
+      ENDIF.
+
+      CLEAR gw_kna1_n.
+      READ TABLE gt_kna1_n INTO gw_kna1_n WITH KEY kunnr = gw_final2-kunrg BINARY SEARCH. "gw_bseg_n-kunnr.
+      IF sy-subrc = 0.
+        gw_final2-stcd3 = gw_kna1_n-stcd3 .
+        CONDENSE gw_final2-stcd3.
+        IF gw_final2-stcd3 = ' '. "Added by Lakshmi/Iteanz " DR1K953072
+          gw_final2-stcd3 = 'URP'.
+        ENDIF.
+        gw_final2-name1 = gw_kna1_n-name1.
+        CONDENSE gw_final2-name1.
+
+        IF gw_kna1_n-brsch = 'Z002'.
+          gw_final2-taxability = 'Supply to SEZ'.
+        ELSEIF gw_kna1_n-brsch = 'Z004'.
+          gw_final2-taxability = 'Export'.
+        ENDIF.
+
+        CLEAR: gw_state.
+        READ TABLE gt_state INTO gw_state WITH KEY state = gw_state-state.
+        IF sy-subrc = 0.
+          gw_final2-regio = gw_state-state."+0(2). "COMME
+          gw_final2-pos_state = gw_state-state."+0(2).
+          gw_final2-ship_to_state = gw_state-state."+0(2).
+          gw_final2-region = gw_state-state.
+        ELSE.
+          CLEAR gw_d2t005u_n.
+          READ TABLE gt_d2t005u_n INTO gw_d2t005u_n WITH KEY land1 = gw_kna1_n-land1 bland = gw_kna1_n-regio BINARY SEARCH.
+          IF sy-subrc = 0.
+            gw_final2-regio = gw_d2t005u_n-bezei."+0(2). "COMME
+            gw_final2-pos_state = gw_d2t005u_n-bezei."+0(2).
+            gw_final2-ship_to_state = gw_d2t005u_n-bezei."+0(2).
+            gw_final2-region = gw_d2t005u_n-bezei.
+          ENDIF.
+        ENDIF.
+
+        IF gw_kna1_n-land1 NE 'IN'.
+          gw_final2-regio = 'Others'.
+          gw_final2-pos_state = 'Others'.
+          gw_final2-ship_to_state = 'Others'.
+        ENDIF.
+
+      ENDIF.
+
+      IF gw_final2-taxability = 'Supply to SEZ' OR gw_final2-taxability = 'Export'.
+        gw_final2-supp_type = zif_gst_constants~gc_inter_state.
+      ELSE.
+        IF gw_final2-region = gw_final2-regio.
+          gw_final2-supp_type = zif_gst_constants~gc_intra_state.
+        ELSE.
+          gw_final2-supp_type = zif_gst_constants~gc_inter_state.
+        ENDIF.
+      ENDIF.
+
+      IF gw_final-taxability = 'Export'.
+        gw_final2-nat_recpnt = zif_gst_constants~gc_unregistered.
+      ELSE.
+        IF gw_final2-stcd3 IS NOT INITIAL.
+          gw_final2-nat_recpnt = zif_gst_constants~gc_registered.
+        ELSE.
+          gw_final2-nat_recpnt = zif_gst_constants~gc_unregistered.
+        ENDIF.
+      ENDIF.
+
+      CLEAR gw_j_1bbranch.
+      READ TABLE gt_j_1bbranch INTO gw_j_1bbranch WITH KEY bukrs = gw_bseg_n-bukrs
+                                                           branch = gw_bseg_n-bupla
+                                                           BINARY SEARCH.
+      IF sy-subrc = 0.
+        gw_final2-gstin = gw_j_1bbranch-gstin .
+        CONDENSE gw_final2-gstin.
+
+        IF gw_final2-gstin IS INITIAL .
+          gw_final2-rev_charge = zif_gst_constants~gc_y.
+        ELSE.
+          gw_final2-rev_charge = space.
+        ENDIF.
+      ENDIF.
+      IF gw_final2-steuc IS INITIAL.
+        CLEAR gw_final2-maktx.
+      ENDIF.
+
+      IF gw_final2-cdn_no IS INITIAL.
+        CLEAR gw_final2-cdn_date.
+      ENDIF.
+
+      IF gw_final2-fkimg NE 0 AND gw_final2-taxable_val EQ 0.
+
+      ENDIF.
+
+      IF gw_final2-taxability = 'Non GST'.
+        CLEAR gw_final2-taxability.
+      ENDIF.
+
+      IF gw_final2-taxability IS INITIAL.
+        gw_final2-taxability = zif_gst_constants~gc_taxable.
+      ENDIF.
+
+
+      CONDENSE: gw_final2-fkart,
+                gw_final2-nat_recpnt,
+                gw_final2-stcd3,
+                gw_final2-regio,
+                gw_final2-name1,
+                gw_final2-vbeln,
+                gw_final2-steuc,
+                gw_final2-maktx,
+                gw_final2-waers,
+                gw_final2-vrkme,
+                gw_final2-cdn_date,
+                gw_final2-transporter,
+                gw_final2-gstin_e_com,
+                gw_final2-pos_state,
+                gw_final2-cdn_reason,
+                gw_final2-doc_descr,
+                gw_final2-ship_bill,
+                gw_final2-ship_bill_date,
+                gw_final2-bus_area_descr,
+                gw_final-cgst_gl,
+                gw_final-sgst_gl,
+                gw_final-igst_gl,
+                gw_final-belnr,
+                gw_final-bldat.
+      APPEND gw_final2 TO gt_final2.
+      CLEAR : gw_final2, gw_bseg_n.
+    ENDLOOP.
+
+    APPEND LINES OF gt_final2 TO gt_final .
+  ENDMETHOD.
+
+  METHOD cyg_convert.
+    DATA :l_tab_kna1  TYPE TABLE OF kna1,
+          l_str_kna1  TYPE  kna1,
+          l_tab_adrc  TYPE TABLE OF adrc,
+          l_str_adrc  TYPE adrc,
+          l_tab_t001w TYPE TABLE OF t001w,
+          l_str_t001w TYPE  t001w.
+
+    DATA : lv_from_gstin TYPE char15.
+    DATA : lv_to_gstin TYPE char15.
+
+    DATA:gt_unit_cyg TYPE STANDARD TABLE OF zcyg_unit_master,
+         gw_unit_cyg TYPE zcyg_unit_master.
+    DATA:gt_cyg_plant TYPE STANDARD TABLE OF zcyg_sez_plant,
+         gw_cyg_plant TYPE zcyg_sez_plant.
+    DATA:gt_state_code TYPE STANDARD TABLE OF zei_state_code,
+         gw_state_code TYPE zei_state_code.
+    DATA:gt_einv TYPE STANDARD TABLE OF zei_global,
+         gw_einv TYPE zei_global.
+    DATA:gt_bill_type TYPE STANDARD TABLE OF tvarvc,
+         gw_bill_type TYPE tvarvc.
+    DATA:gt_payee TYPE STANDARD TABLE OF zei_payee,
+         gw_payee TYPE zei_payee.
+    DATA:gt_sez_bill_type TYPE STANDARD TABLE OF zcyg_sezbilltype,
+         gw_sez_bill_type TYPE zcyg_sezbilltype.
+    DATA:gt_cancle_type TYPE STANDARD TABLE OF zcyg_cancle_type,
+         gw_cancle_type TYPE zcyg_cancle_type.
+
+
+    SELECT * FROM zcyg_unit_master INTO TABLE gt_unit_cyg.
+    SELECT * FROM tvarvc INTO TABLE gt_bill_type WHERE name = 'ZCYG_EXCLUDE_BILLTYPE'.
+    SELECT * FROM zcyg_sez_plant INTO TABLE gt_cyg_plant.
+    SELECT * FROM zei_state_code  INTO TABLE gt_state_code.
+*    SELECT * FROM zei_global INTO TABLE gt_einv WHERE custom1 IN s_vbeln AND documentdate IN s_date AND success = 'X'.
+    SELECT * FROM zei_payee INTO TABLE gt_payee WHERE bukrs IN s_bukrs.
+    SELECT * FROM zcyg_sezbilltype INTO TABLE gt_sez_bill_type.
+    SELECT * FROM zcyg_cancle_type INTO TABLE gt_cancle_type.
+
+
+
+    SELECT kunnr
+           land1
+             name1
+             name2
+             ort01
+             pstlz
+             regio
+             adrnr
+             name3
+             name4
+             stcd3
+        stras ort02 brsch FROM kna1
+      INTO CORRESPONDING FIELDS OF TABLE l_tab_kna1
+      FOR ALL ENTRIES IN gt_final
+          WHERE kunnr EQ gt_final-kunrg.
+
+    IF l_tab_kna1  IS NOT INITIAL.
+      SELECT * FROM adrc
+        INTO TABLE l_tab_adrc
+        FOR ALL ENTRIES IN l_tab_kna1
+            WHERE addrnumber = l_tab_kna1-adrnr
+             AND country = 'IN' AND
+                 langu = 'EN'.
+
+    ENDIF.
+
+    SELECT  *
+          FROM t001w INTO TABLE l_tab_t001w
+          FOR ALL ENTRIES IN gt_final
+            WHERE werks = gt_final-werks.
+
+
+
+    SORT gt_final BY bukrs werks gstin vbeln belnr steuc tot_gst maktx vrkme..
+    DELETE gt_final WHERE taxable_val IS INITIAL AND  cgst_amt IS INITIAL AND igst_amt IS INITIAL.
+
+    DATA: lv_srno TYPE posnr_vf.
+    DATA: lv_mes1 TYPE char100.
+    IF gt_final IS NOT INITIAL.
+      CLEAR : gw_final, lv_mes1.
+      LOOP AT gt_final INTO gw_final.
+
+        READ TABLE gt_einv
+                 INTO gw_einv
+                     WITH KEY documentnumber  = gw_final-vbeln.
+        IF sy-subrc = '0'.
+          CONCATENATE  'Data Is Allready Sent to Poratl For Invoice '' '  gw_einv-documentnumber INTO lv_mes1.
+          WRITE lv_mes1.
+          CLEAR:l_str_final_temp_final.
+          CONTINUE.
+        ENDIF.
+
+        READ TABLE gt_bill_type
+                          INTO gw_bill_type
+                              WITH KEY  low  = gw_final-fkart_1.
+        IF sy-subrc = '0'.
+          CLEAR:l_str_final_temp_final.
+          CONTINUE.
+        ENDIF.
+
+
+        READ TABLE gt_cancle_type       "09.05.2022
+                   INTO gw_cancle_type
+                       WITH KEY cancle_bill_type  = gw_final-fkart_1.
+        IF sy-subrc = 0.
+          CLEAR: l_str_final_temp_final.
+          CONTINUE.
+        ENDIF.
+
+
+        AT NEW vbeln.
+          CLEAR lv_srno.
+        ENDAT.
+
+        IF gw_final-cess_amt LT 0.
+          gw_final-cess_amt = gw_final-cess_amt * -1.
+        ENDIF.
+
+        IF gw_final-taxable_val LT 0.
+          gw_final-taxable_val = gw_final-taxable_val * -1.
+        ENDIF.
+        IF gw_final-cgst_amt LT 0.
+          gw_final-cgst_amt = gw_final-cgst_amt * -1.
+        ENDIF.
+        IF gw_final-sgst_utgst_amt LT 0.
+          gw_final-sgst_utgst_amt = gw_final-sgst_utgst_amt * -1.
+        ENDIF.
+        IF gw_final-igst_amt LT 0.
+          gw_final-igst_amt = gw_final-igst_amt * -1.
+        ENDIF.
+
+        l_str_final_temp_final-bukrs  = gw_final-bukrs.
+        l_str_final_temp_final-custom1  = gw_final-vbeln_t.
+        l_str_final_temp_final-branch  = gw_final-werks.
+        l_str_final_temp_final-document_no  = gw_final-vbeln.
+        l_str_final_temp_final-document_seriescode  = gw_final-vbeln+0(2).
+        l_str_final_temp_final-custom2 =  gw_final-belnr .
+
+        IF gw_final-bldat IS NOT INITIAL. " Document Date
+          CONCATENATE gw_final-bldat+6(2) '-' gw_final-bldat+4(2) '-' gw_final-bldat+0(4) INTO l_str_final_temp_final-document_date.
+        ENDIF.
+
+        IF gw_final-budat IS NOT INITIAL.  " Posting data
+          CONCATENATE gw_final-budat+6(2) '-' gw_final-budat+4(2) '-' gw_final-budat+0(4) INTO l_str_final_temp_final-custom_item4.
+        ENDIF.
+
+        l_str_final_temp_final-reverse_charge = gw_final-rev_charge.
+
+
+
+
+        l_str_final_temp_final-itemname = gw_final-maktx.
+
+        CALL FUNCTION 'CONVERSION_EXIT_ALPHA_OUTPUT'
+          EXPORTING
+            input  = gw_final-matnr
+          IMPORTING
+            output = gw_final-matnr.
+
+
+        l_str_final_temp_final-productcode = gw_final-matnr.
+        l_str_final_temp_final-item_description = gw_final-maktx.
+        l_str_final_temp_final-quantity =  gw_final-fkimg."l_str_final_temp_final-quantity +
+
+        CLEAR : gw_unit_cyg.
+        READ TABLE gt_unit_cyg
+                 INTO gw_unit_cyg
+                     WITH KEY vrkme_trans  = gw_final-vrkme.
+        IF sy-subrc = 0.
+          l_str_final_temp_final-uqc = gw_final-vrkme.
+        ELSE.
+          l_str_final_temp_final-uqc = 'OTH'.
+        ENDIF.
+
+        l_str_final_temp_final-purpose = 'EINV|OGST'.
+        l_str_final_temp_final-autopushorgenerate = 'EINV'.
+        l_str_final_temp_final-supply_type = 'S'.
+        CLEAR : gw_cyg_plant.
+
+        l_str_final_temp_final-hsn = gw_final-steuc.
+
+        IF l_str_final_temp_final-hsn+0(2) = '99'.
+          l_str_final_temp_final-isservice = 'Y'.
+        ENDIF.
+
+        IF l_str_final_temp_final-isservice IS INITIAL.
+          l_str_final_temp_final-isservice = 'N'.
+        ENDIF.
+
+        l_str_final_temp_final-transaction_type = gw_final-supply_type_code.
+
+
+        IF gw_final-fkart IS NOT INITIAL.
+          IF gw_final-fkart = ''.
+          ELSEIF gw_final-fkart = 'Credit Note'.
+            l_str_final_temp_final-document_type = 'CRN'.
+          ELSEIF gw_final-fkart = 'Invoice'.
+            l_str_final_temp_final-document_type = 'INV'.
+          ELSEIF gw_final-fkart = 'Debit Note'.
+            l_str_final_temp_final-document_type = 'DBN'.
+          ENDIF.
+        ENDIF.
+        IF gw_final-supp_type IS NOT INITIAL.
+          IF gw_final-supp_type = 'DEXP'.
+            l_str_final_temp_final-transaction_type = 'DE'.
+
+          ENDIF.
+        ENDIF.
+
+        IF l_str_final_temp_final-transaction_type = 'DEXP'.
+          l_str_final_temp_final-transaction_type = 'DE'.
+          l_str_final_temp_final-transaction_type = 'DE'.
+        ENDIF.
+
+
+        l_str_final_temp_final-taxable_value  = gw_final-taxable_val   +
+                                                gw_final-discount.
+        IF gw_final-discount LT 0.
+          gw_final-discount = gw_final-discount * -1.
+        ENDIF.
+
+        l_str_final_temp_final-discount_amount = gw_final-discount."l_str_final_temp_final-discount_amount +
+
+
+        l_str_final_temp_final-gross_amount  = l_str_final_temp_final-taxable_value   +
+                                               l_str_final_temp_final-discount_amount.
+
+        l_str_final_temp_final-cgst_amount  = gw_final-cgst_amt. " + l_str_final_temp_final-cgst_amount.
+
+        l_str_final_temp_final-sgst_amount  = gw_final-sgst_utgst_amt.   " +  l_str_final_temp_final-sgst_amount.
+
+        l_str_final_temp_final-igst_amount  = gw_final-igst_amt."    + l_str_final_temp_final-igst_amount.
+
+
+        READ TABLE gt_cyg_plant
+                 INTO gw_cyg_plant
+                     WITH KEY werks  = gw_final-werks.
+        IF sy-subrc = 0.
+          l_str_final_temp_final-purpose = 'OGST'.
+          l_str_final_temp_final-autopushorgenerate = ''.
+          IF 'SEZWP SEZWOP' CS gw_final-supply_type_code.
+            IF l_str_final_temp_final-cgst_amount IS NOT INITIAL OR l_str_final_temp_final-igst_amount IS NOT INITIAL.
+              l_str_final_temp_final-transaction_type = 'SEZWP'.
+            ELSE.
+              l_str_final_temp_final-transaction_type = 'SEZWOP'.
+            ENDIF.
+          ELSE.
+            l_str_final_temp_final-transaction_type = 'B2B'.
+          ENDIF.
+        ENDIF.
+
+        CLEAR l_str_kna1.
+        READ TABLE l_tab_kna1
+                 INTO l_str_kna1
+                     WITH KEY kunnr  = gw_final-kunrg.
+        IF sy-subrc = '0'.
+          IF l_str_kna1-land1 NE 'IN'.
+            IF l_str_final_temp_final-cgst_amount IS NOT INITIAL OR l_str_final_temp_final-igst_amount IS NOT INITIAL.
+              l_str_final_temp_final-transaction_type = 'EXPWP'.
+            ELSE.
+              l_str_final_temp_final-transaction_type = 'EXPWOP'.
+
+            ENDIF.
+          ENDIF.
+        ENDIF.
+
+
+
+        CONCATENATE l_str_final_temp_final-document_date+3(2) l_str_final_temp_final-document_date+6(4) INTO
+        l_str_final_temp_final-return_period  .
+
+        l_str_final_temp_final-item_total = gw_final-line_total.
+
+        l_str_final_temp_final-price_per_quantity = gw_final-per_unit."l_str_final_temp_final-gross_amount / l_str_final_temp_final-quantity.
+
+        l_str_final_temp_final-rate = gw_final-tot_gst.
+
+        l_str_final_temp_final-cess_amount  = gw_final-cess_amt."    + l_str_final_temp_final-cess_amount.
+
+        l_str_final_temp_final-cessrate = 0.
+        l_str_final_temp_final-statecessrate = 0.
+        l_str_final_temp_final-state_cess_amount = 0.
+        l_str_final_temp_final-cess_non_advalo_rate = 0.
+        l_str_final_temp_final-cess_non_advalo_amount = 0.
+
+        CLEAR l_str_t001w.
+        READ TABLE l_tab_t001w
+                  INTO l_str_t001w
+                      WITH KEY werks = gw_final-werks.
+
+        l_str_final_temp_final-location_gstin = gw_final-gstin.
+        l_str_final_temp_final-bill_from_gstin = gw_final-gstin.
+        l_str_final_temp_final-bill_from_address1 = gw_final-street.
+        l_str_final_temp_final-bill_from_address2 = gw_final-str_suppl1.
+
+        CLEAR : lv_from_gstin.
+        lv_from_gstin = gw_final-gstin.
+
+        l_str_final_temp_final-bill_from_state = lv_from_gstin+0(2).
+
+        l_str_final_temp_final-bill_from_trade_name = l_str_t001w-name1.
+        l_str_final_temp_final-bill_from_city = gw_final-city1.
+        l_str_final_temp_final-bill_from_pincode = gw_final-post_code1.
+        l_str_final_temp_final-billfromlegalname = l_str_t001w-name1.
+        l_str_final_temp_final-billtogstin     = gw_final-stcd3.
+        l_str_final_temp_final-billtoaddress1  = gw_final-rec_address1.
+        l_str_final_temp_final-billtoaddress2  = gw_final-rec_address2.
+        l_str_final_temp_final-billtotradename = gw_final-name1.
+        l_str_final_temp_final-billtolegalname = gw_final-name1.
+        l_str_final_temp_final-billtocity      = gw_final-rec_place.
+
+        l_str_final_temp_final-billtopincode   = gw_final-rec_postal.
+        l_str_final_temp_final-other_charges     =  gw_final-jtc1_amt.
+
+        CLEAR ls_doc_val.
+        ls_doc_val-document_no = l_str_final_temp_final-custom1.
+        ls_doc_val-document_value = l_str_final_temp_final-item_total + l_str_final_temp_final-other_charges.
+
+        COLLECT ls_doc_val INTO lt_doc_val.
+        CLEAR ls_doc_val.
+
+        IF l_str_final_temp_final-transaction_type = 'OTH'.
+          l_str_final_temp_final-transaction_type_desc = 'Others'.
+        ENDIF.
+
+        IF l_str_final_temp_final-transaction_type = 'SEZWP' OR l_str_final_temp_final-transaction_type = 'DE' OR l_str_final_temp_final-transaction_type = 'EXPWP'.
+          l_str_final_temp_final-refund_eligibility = 'Y'.
+          l_str_final_temp_final-claim_refund = 'Y'.
+        ELSE.
+          l_str_final_temp_final-refund_eligibility = 'N'.
+          l_str_final_temp_final-claim_refund = 'N'.
+        ENDIF.
+        IF l_str_final_temp_final-billtogstin = 'URP'.
+          IF  l_str_final_temp_final-transaction_type NE 'EXPWP' AND l_str_final_temp_final-transaction_type NE 'EXPWOP'
+            AND l_str_final_temp_final-transaction_type NE 'DE' AND l_str_final_temp_final-transaction_type NE 'SEZWP' AND l_str_final_temp_final-transaction_type NE 'SEZWOP'.
+            l_str_final_temp_final-transaction_type = 'B2C'.
+          ENDIF.
+        ENDIF.
+
+        IF l_str_final_temp_final-billtogstin IS INITIAL AND l_str_final_temp_final-transaction_type IS INITIAL.
+          l_str_final_temp_final-transaction_type = 'B2C'.
+        ENDIF.
+
+
+        IF l_str_final_temp_final-transaction_type = 'EXPWP' OR
+           l_str_final_temp_final-transaction_type = 'EXPWOP'.
+          l_str_final_temp_final-billtostatecode = '96'.
+          l_str_final_temp_final-pos = '96'.
+          l_str_final_temp_final-billtopincode = '999999'.
+        ENDIF.
+
+        IF l_str_final_temp_final-transaction_type = 'EXPWOP' AND
+           l_str_final_temp_final-igst_amount IS NOT INITIAL.
+          l_str_final_temp_final-transaction_type = 'EXPWP'.
+        ENDIF.
+
+        IF l_str_final_temp_final-transaction_type = 'EXPWP' AND
+           l_str_final_temp_final-igst_amount IS INITIAL.
+          l_str_final_temp_final-transaction_type = 'EXPWOP'.
+        ENDIF.
+
+
+        IF l_str_final_temp_final-transaction_type = 'SEZWP' OR
+           l_str_final_temp_final-transaction_type = 'SEZWOP'.
+
+          IF l_str_final_temp_final-igst_amount IS NOT INITIAL.
+            l_str_final_temp_final-transaction_type = 'SEZWP'.
+          ENDIF.
+          IF l_str_final_temp_final-igst_amount IS INITIAL.
+            l_str_final_temp_final-transaction_type = 'SEZWOP'.
+          ENDIF.
+        ENDIF.
+
+        IF l_str_final_temp_final-pos = '96' AND
+           ( l_str_final_temp_final-transaction_type = 'EXPWP' OR
+             l_str_final_temp_final-transaction_type = 'EXPWOP' ).
+
+          IF l_str_final_temp_final-igst_amount IS INITIAL.
+
+            l_str_final_temp_final-rate = 0.
+            l_str_final_temp_final-igst_amount = 0.
+            CLEAR: l_str_final_temp_final-cgst_amount,
+                   l_str_final_temp_final-sgst_amount,
+                   l_str_final_temp_final-itc_cgst_amount,
+                   l_str_final_temp_final-itc_sgst_amount.
+          ENDIF.
+        ENDIF.
+
+        IF l_str_final_temp_final-itc_eligibility IS NOT INITIAL AND
+           l_str_final_temp_final-itc_eligibility <> 'NO'.
+
+          l_str_final_temp_final-itc_cess_amount = l_str_final_temp_final-cess_amount.
+          l_str_final_temp_final-itc_cgst_amount = l_str_final_temp_final-cgst_amount.
+          l_str_final_temp_final-itc_igst_amount = l_str_final_temp_final-igst_amount.
+          l_str_final_temp_final-itc_sgst_amount = l_str_final_temp_final-sgst_amount.
+        ELSE.
+          CLEAR:l_str_final_temp_final-itc_cess_amount.
+          CLEAR:l_str_final_temp_final-itc_cgst_amount.
+          CLEAR:l_str_final_temp_final-itc_igst_amount.
+          CLEAR:l_str_final_temp_final-itc_sgst_amount.
+        ENDIF.
+
+        CLEAR: l_str_final_temp_final-transportdatetime ,
+               l_str_final_temp_final-transporter_id    ,
+               l_str_final_temp_final-distance_level_km ,
+               l_str_final_temp_final-transporter_name  ,
+               l_str_final_temp_final-transport_mode    ,
+               l_str_final_temp_final-transport_doc_num ,
+               l_str_final_temp_final-transport_doc_date,
+               l_str_final_temp_final-vehicle_number    ,
+               l_str_final_temp_final-vehicle_type      .
+
+        l_str_final_temp_final-cess_amount  = gw_final-cess_amt    ."+ l_str_final_temp_final-cess_amount.
+
+        l_str_final_temp_final-cessrate = 0.
+        l_str_final_temp_final-statecessrate = 0.
+        l_str_final_temp_final-state_cess_amount = 0.
+        l_str_final_temp_final-cess_non_advalo_rate = 0.
+        l_str_final_temp_final-cess_non_advalo_amount = 0.
+
+        READ TABLE l_tab_kna1 INTO l_str_kna1 WITH  KEY kunnr  = gw_final-kunrg .
+        IF sy-subrc = 0.
+          IF l_str_final_temp_final-transaction_type = 'EXPWP' OR
+                     l_str_final_temp_final-transaction_type = 'EXPWOP' .
+            l_str_final_temp_final-doc_currency_code = gw_final-waers.
+            l_str_final_temp_final-destinationcountry = l_str_kna1-land1 .
+
+          ENDIF.
+        ENDIF.
+
+        CLEAR : gw_state_code.
+        READ TABLE gt_state_code
+                 INTO gw_state_code
+                     WITH KEY regio  = l_str_kna1-regio.
+        IF sy-subrc = 0.
+          l_str_final_temp_final-billtostatecode = gw_state_code-gst_state_code.
+        ENDIF.
+
+        l_str_final_temp_final-pos = l_str_final_temp_final-billtostatecode.
+
+        IF l_str_final_temp_final-transaction_type = 'EXPWP' OR
+           l_str_final_temp_final-transaction_type = 'EXPWOP'.
+          l_str_final_temp_final-billtostatecode = '96'.
+          l_str_final_temp_final-pos = '96'.
+          l_str_final_temp_final-billtopincode = '999999'.
+        ENDIF.
+
+        IF l_str_final_temp_final-billtogstin = 'URP'.
+          l_str_final_temp_final-billtostatecode = '96'.
+          l_str_final_temp_final-billtopincode = '999999'.
+          l_str_final_temp_final-pos = l_str_final_temp_final-billtostatecode.
+        ENDIF.
+
+*added on 02.05.2022---------------------------
+        IF l_str_final_temp_final-tax_type IS INITIAL.
+          IF 'B2B B2C' CS l_str_final_temp_final-transaction_type.
+            IF l_str_final_temp_final-igst_amount IS INITIAL AND l_str_final_temp_final-cgst_amount IS INITIAL AND l_str_final_temp_final-sgst_amount IS INITIAL.
+              l_str_final_temp_final-tax_type = 'Exmp'.
+            ENDIF.
+          ENDIF.
+        ENDIF.
+
+*end ------------------------------------------
+
+*added on 09.05.2022----------------------------
+        READ TABLE gt_cyg_plant INTO gw_cyg_plant WITH KEY werks  = gw_final-werks.
+        IF sy-subrc = 0.
+          READ TABLE gt_sez_bill_type INTO gw_sez_bill_type WITH KEY bill_type  = gw_final-fkart_1.
+          IF sy-subrc = 0.
+            IF 'B2B B2C SEZWP SEZWOP' CS l_str_final_temp_final-transaction_type.
+
+              l_str_final_temp_final-custom6 = 'TRANSACTION NOT REPORTABLE'.
+
+            ENDIF.
+          ENDIF.
+        ENDIF.
+*-----------------------------------------------
+        AT END OF vrkme.
+
+          lv_srno = lv_srno + 1.
+          l_str_final_temp_final-serialnumber       = lv_srno.
+
+          IF l_str_final_temp_final-gross_amount LT 0.
+            l_str_final_temp_final-gross_amount = l_str_final_temp_final-gross_amount * -1.
+          ENDIF.
+          IF l_str_final_temp_final-price_per_quantity LT 0.
+            l_str_final_temp_final-price_per_quantity = l_str_final_temp_final-price_per_quantity * -1.
+          ENDIF.
+          IF l_str_final_temp_final-item_total LT 0.
+            l_str_final_temp_final-item_total = l_str_final_temp_final-item_total * -1.
+          ENDIF.
+          IF l_str_final_temp_final-documentvalueinforeigncurrency LT 0.
+            l_str_final_temp_final-documentvalueinforeigncurrency = l_str_final_temp_final-documentvalueinforeigncurrency * -1.
+          ENDIF.
+          IF l_str_final_temp_final-discount_amount LT 0.
+            l_str_final_temp_final-discount_amount = l_str_final_temp_final-discount_amount * -1.
+          ENDIF.
+          IF l_str_final_temp_final-document_value LT 0.
+            l_str_final_temp_final-document_value = l_str_final_temp_final-document_value * -1.
+          ENDIF.
+          IF l_str_final_temp_final-cgst_amount LT 0.
+            l_str_final_temp_final-cgst_amount = l_str_final_temp_final-cgst_amount * -1.
+          ENDIF.
+          IF l_str_final_temp_final-sgst_amount LT 0.
+            l_str_final_temp_final-sgst_amount =  l_str_final_temp_final-sgst_amount * -1.
+          ENDIF.
+          IF l_str_final_temp_final-igst_amount LT 0.
+            l_str_final_temp_final-igst_amount = l_str_final_temp_final-igst_amount * -1.
+          ENDIF.
+          IF l_str_final_temp_final-cess_amount LT 0.
+            l_str_final_temp_final-cess_amount = l_str_final_temp_final-cess_amount * -1.
+          ENDIF.
+          IF l_str_final_temp_final-taxable_value LT 0.
+            l_str_final_temp_final-taxable_value = l_str_final_temp_final-taxable_value * -1.
+          ENDIF.
+
+          IF l_str_final_temp_final-transaction_type = 'B2C'.
+            READ TABLE gt_payee INTO gw_payee  WITH KEY  bukrs  = gw_final-bukrs .
+            IF sy-subrc = '0'.
+              l_str_final_temp_final-payee_name                 = gw_payee-zei_payee_nm.
+              l_str_final_temp_final-payee_account_number       = gw_payee-zei_ac_no.
+              l_str_final_temp_final-amt_due_for_payment        = gw_final-netwr.
+              l_str_final_temp_final-transaction_ref_id         = gw_payee-zei_ref_id.
+            ENDIF.
+          ENDIF.
+          "rv
+
+          IF l_str_final_temp_final-billtoaddress2 IS INITIAL .
+
+            l_str_final_temp_final-billtoaddress2 = 'mmmm'.
+          ENDIF.
+
+          IF l_str_final_temp_final-billtoaddress1 IS INITIAL .
+            l_str_final_temp_final-billtoaddress1 = 'mmmm'.
+
+          ENDIF.
+          "rv
+          REPLACE ALL OCCURRENCES OF REGEX '[^[:alnum:][:space:]]' IN l_str_final_temp_final-item_description WITH space.
+          REPLACE ALL OCCURRENCES OF REGEX '[^[:alnum:][:space:]]' IN l_str_final_temp_final-itemname WITH space.
+          REPLACE ALL OCCURRENCES OF REGEX '[^[:alnum:][:space:]]' IN l_str_final_temp_final-billtoaddress1 WITH space.
+          REPLACE ALL OCCURRENCES OF REGEX '[^[:alnum:][:space:]]' IN l_str_final_temp_final-billtoaddress2 WITH space.
+          REPLACE ALL OCCURRENCES OF REGEX '[^[:alnum:][:space:]]' IN l_str_final_temp_final-billtotradename WITH space.
+          REPLACE ALL OCCURRENCES OF REGEX '[^[:alnum:][:space:]]' IN l_str_final_temp_final-billtocity WITH space.
+          REPLACE ALL OCCURRENCES OF REGEX '[^[:alnum:][:space:]]' IN l_str_final_temp_final-ship_to_address1 WITH space.
+          REPLACE ALL OCCURRENCES OF REGEX '[^[:alnum:][:space:]]' IN l_str_final_temp_final-ship_to_address2 WITH space.
+          REPLACE ALL OCCURRENCES OF REGEX '[^[:alnum:][:space:]]' IN l_str_final_temp_final-ship_to_city WITH space.
+
+
+          APPEND l_str_final_temp_final TO l_tab_out_final1.
+          APPEND l_str_final_temp_final TO g_tab_global.
+
+          CLEAR:
+                gw_final,
+                l_str_final_temp_final.
+        ENDAT.
+
+      ENDLOOP.
+
+      CLEAR : l_str_final_temp_final.
+      LOOP AT l_tab_out_final1 INTO l_str_final_temp_final.
+
+        CLEAR ls_doc_val.
+        READ TABLE lt_doc_val INTO ls_doc_val WITH KEY document_no = l_str_final_temp_final-custom1.
+        IF sy-subrc = 0.
+          l_str_final_temp_final-document_value = ls_doc_val-document_value .
+        ENDIF.
+        MODIFY l_tab_out_final1 FROM l_str_final_temp_final  .
+        CLEAR : l_str_final_temp_final.
+      ENDLOOP.
+
+
+      CLEAR : g_str_global.
+      LOOP AT g_tab_global INTO g_str_global.
+
+        CLEAR ls_doc_val.
+        READ TABLE lt_doc_val INTO ls_doc_val WITH KEY document_no = g_str_global-custom1.
+        IF sy-subrc = 0.
+          g_str_global-document_value = ls_doc_val-document_value .
+        ENDIF.
+
+        MODIFY g_tab_global FROM g_str_global .
+        CLEAR : g_str_global.
+      ENDLOOP.
+    ENDIF.
+  ENDMETHOD.
+
+  METHOD po_transfer.
+    CLEAR: g_str_global_tmp,
+            g_tab_output_auth2,
+            g_tab_input_auth2,
+            g_refid,
+            g_str_output_auth2,
+*            g_tab_output_auth3,
+*            g_tab_input_auth3,
+*            g_status,
+*            g_tab_error,
+*            g_tab_report,
+*            g_tab_validations,
+            g_tab_global1,
+            g_str_global1
+             .
+
+    g_tab_global_e  = g_tab_global.
+    SORT g_tab_global_e BY document_no.
+    DELETE ADJACENT DUPLICATES FROM g_tab_global_e  COMPARING document_no.
+
+    LOOP AT  g_tab_global_e INTO g_str_global.
+      CALL FUNCTION 'ENQUEUE_EZEIDOCLOCK'
+        EXPORTING
+          documentnumber = g_str_global-document_no
+        EXCEPTIONS
+          foreign_lock   = 1
+          system_failure = 2
+          OTHERS         = 3.
+      IF sy-subrc <> 0.
+        DELETE g_tab_global WHERE document_no = g_str_global-document_no.
+      ENDIF.
+    ENDLOOP.
+
+    CLEAR g_str_global.
+
+    LOOP AT g_tab_global INTO g_str_global.
+
+      g_str_global_tmp = g_str_global.
+
+      CLEAR g_str_global.
+
+      AT NEW document_no.
+        CLEAR lv_srno.
+
+        g_str_global1-bupla = g_str_global_tmp-branch.
+
+        IF g_str_global_tmp-document_type IS NOT INITIAL.
+          g_str_global1-document_type = g_str_global_tmp-document_type.
+        ENDIF.
+
+        g_str_output_auth2-location_gstin = g_str_global_tmp-location_gstin.
+        CONDENSE g_str_output_auth2-location_gstin.
+        g_str_global1-locationgstin = g_str_global_tmp-location_gstin.
+
+        g_str_output_auth2-location_name  = g_str_global_tmp-loc_legal_name.
+        IF g_str_global_tmp-loc_legal_name IS INITIAL.
+          CLEAR g_str_output_auth2-location_name.
+        ENDIF.
+        CONDENSE g_str_output_auth2-location_name.
+        g_str_global1-locationname = g_str_global_tmp-loc_legal_name.
+
+        g_str_output_auth2-return_period = g_str_global_tmp-return_period.
+
+        IF g_str_global_tmp-return_period IS INITIAL.
+          CLEAR g_str_output_auth2-return_period.
+        ENDIF.
+
+        g_str_output_auth2-itc_claim_return_period = g_str_global_tmp-itcclaimreturnperiod.
+
+        g_str_output_auth2-purpose = g_str_global_tmp-purpose.
+        CONDENSE g_str_output_auth2-purpose.
+        g_str_global1-purpose = g_str_global_tmp-purpose.
+
+        g_str_output_auth2-auto_push_or_generate = g_str_global_tmp-autopushorgenerate.
+        CONDENSE g_str_output_auth2-auto_push_or_generate.
+        g_str_global1-auto_push_or_generate = g_str_global_tmp-autopushorgenerate.
+
+        g_str_output_auth2-supply_type = g_str_global_tmp-supply_type.
+        CONDENSE g_str_output_auth2-supply_type.
+        g_str_global1-supplytype  = g_str_global_tmp-supply_type.
+
+        g_str_output_auth2-irn = g_str_global_tmp-irn.
+
+        g_str_output_auth2-document_type = g_str_global_tmp-document_type.
+        CONDENSE g_str_output_auth2-document_type.
+
+        g_str_output_auth2-transaction_type = g_str_global_tmp-transaction_type.
+        CONDENSE g_str_output_auth2-transaction_type.
+        g_str_global1-trans_type  = g_str_global_tmp-transaction_type.
+
+        g_str_output_auth2-transaction_nature = g_str_global_tmp-transactionnature.
+
+        g_str_output_auth2-transaction_type_description = g_str_global_tmp-transaction_type_desc.
+        CONDENSE g_str_output_auth2-transaction_type_description.
+
+        g_str_output_auth2-taxpayer_type = g_str_global_tmp-taxpayertype.
+        CONDENSE g_str_output_auth2-taxpayer_type.
+
+        g_str_output_auth2-document_number = g_str_global_tmp-document_no.
+        CONDENSE g_str_output_auth2-document_number.
+        g_str_global1-documentnumber  = g_str_global_tmp-document_no.
+
+        g_str_output_auth2-document_series_code = g_str_global_tmp-document_seriescode.
+
+        IF g_str_global_tmp-document_date IS NOT INITIAL.
+
+          g_str_output_auth2-document_date = g_str_global_tmp-document_date.
+
+        ENDIF.
+        CONDENSE g_str_output_auth2-document_date.
+        CONCATENATE g_str_global_tmp-document_date+6(4)
+                    g_str_global_tmp-document_date+3(2)
+                    g_str_global_tmp-document_date+0(2)
+                    INTO g_str_global1-documentdate.
+
+        g_str_output_auth2-bill_from_gstin = g_str_global_tmp-bill_from_gstin.
+        CONDENSE g_str_output_auth2-bill_from_gstin.
+
+        g_str_output_auth2-bill_from_legal_name = g_str_global_tmp-billfromlegalname.
+        CONDENSE g_str_output_auth2-bill_from_legal_name.
+
+        g_str_output_auth2-bill_from_trade_name = g_str_global_tmp-bill_from_trade_name.
+        CONDENSE g_str_output_auth2-bill_from_trade_name.
+
+        g_str_output_auth2-bill_from_vendor_code = g_str_global_tmp-bill_from_vendor_code.
+        g_str_output_auth2-bill_from_address1 = g_str_global_tmp-bill_from_address1.
+        CONDENSE g_str_output_auth2-bill_from_address1.
+
+        g_str_output_auth2-bill_from_address2 = g_str_global_tmp-bill_from_address2.
+        CONDENSE g_str_output_auth2-bill_from_address2.
+
+        g_str_output_auth2-bill_from_city = g_str_global_tmp-bill_from_city.
+        CONDENSE g_str_output_auth2-bill_from_address2.
+
+        g_str_output_auth2-bill_from_state_code = g_str_global_tmp-bill_from_state.
+        CONDENSE g_str_output_auth2-bill_from_state_code.
+
+        g_str_output_auth2-bill_from_pincode = g_str_global_tmp-bill_from_pincode.
+        IF g_str_global_tmp-bill_from_pincode IS INITIAL.
+          CLEAR g_str_output_auth2-bill_from_pincode.
+        ENDIF.
+        CONDENSE g_str_output_auth2-bill_from_pincode.
+
+        g_str_output_auth2-bill_from_phone = g_str_global_tmp-bill_from_phone.
+        g_str_output_auth2-bill_from_email = g_str_global_tmp-bill_from_email.
+        g_str_output_auth2-dispatch_from_gstin  = g_str_global_tmp-dispatchfromgstin.
+        g_str_output_auth2-dispatch_from_trade_name = g_str_global_tmp-dispatch_from_trade_name.
+        g_str_output_auth2-dispatch_from_vendor_code = g_str_global_tmp-dispatch_from_vendor_code.
+        g_str_output_auth2-dispatch_from_address1 = g_str_global_tmp-dispatch_from_add1.
+        g_str_output_auth2-dispatch_from_address2 = g_str_global_tmp-dispatch_from_add2.
+        g_str_output_auth2-dispatch_from_city = g_str_global_tmp-dispatch_from_city.
+        g_str_output_auth2-dispatch_from_state_code = g_str_global_tmp-dispatch_from_state.
+
+        g_str_output_auth2-dispatch_from_pincode = g_str_global_tmp-dispatch_from_pincode.
+        IF g_str_global_tmp-dispatch_from_pincode IS INITIAL.
+          CLEAR g_str_output_auth2-dispatch_from_pincode.
+        ENDIF.
+
+        g_str_output_auth2-bill_to_gstin = g_str_global_tmp-billtogstin.
+        CONDENSE g_str_output_auth2-bill_to_gstin.
+        g_str_global1-billtogstin  = g_str_global_tmp-billtogstin.
+
+        IF  g_str_output_auth2-transaction_type   = 'EXPWOP' OR
+            g_str_output_auth2-transaction_type   = 'EXPWP'.
+          g_str_output_auth2-bill_to_gstin        = 'URP'.
+        ENDIF.
+
+        g_str_output_auth2-bill_to_legal_name = g_str_global_tmp-billtolegalname.
+        CONDENSE g_str_output_auth2-bill_to_legal_name.
+        g_str_global1-billtolegalname  = g_str_global_tmp-billtolegalname.
+
+        g_str_output_auth2-bill_to_trade_name = g_str_global_tmp-billtotradename.
+        CONDENSE g_str_output_auth2-bill_to_trade_name.
+
+        g_str_output_auth2-bill_to_vendor_code = g_str_global_tmp-billtovendorcode.
+
+        g_str_output_auth2-bill_to_address1 = g_str_global_tmp-billtoaddress1.
+        CONDENSE g_str_output_auth2-bill_to_address1.
+
+        g_str_output_auth2-bill_to_address2 = g_str_global_tmp-billtoaddress2.
+        CONDENSE g_str_output_auth2-bill_to_address2.
+
+        g_str_output_auth2-bill_to_city = g_str_global_tmp-billtocity.
+        CONDENSE g_str_output_auth2-bill_to_city.
+
+        g_str_output_auth2-bill_to_state_code =  g_str_global_tmp-billtostatecode.
+        CONDENSE g_str_output_auth2-bill_to_state_code.
+
+        g_str_output_auth2-bill_to_pincode = g_str_global_tmp-billtopincode.
+        CONDENSE g_str_output_auth2-bill_to_pincode.
+
+        g_str_output_auth2-bill_to_phone = g_str_global_tmp-billtophone.
+        g_str_output_auth2-bill_to_email = g_str_global_tmp-billtoemail.
+
+        g_str_output_auth2-ship_to_gstin = g_str_global_tmp-ship_to_gstin.
+        CONDENSE g_str_output_auth2-ship_to_gstin.
+
+        g_str_output_auth2-ship_to_legal_name = g_str_global_tmp-shiptolegalname.
+        CONDENSE g_str_output_auth2-ship_to_legal_name.
+
+        g_str_output_auth2-ship_to_trade_name = g_str_global_tmp-shiptotradename.
+        CONDENSE g_str_output_auth2-ship_to_trade_name.
+
+        g_str_output_auth2-ship_to_vendor_code = g_str_global_tmp-shiptovendorcode.
+
+        g_str_output_auth2-ship_to_address1 = g_str_global_tmp-ship_to_address1.
+        CONDENSE g_str_output_auth2-ship_to_address1.
+
+        g_str_output_auth2-ship_to_address2 = g_str_global_tmp-ship_to_address2.
+        CONDENSE g_str_output_auth2-ship_to_address2.
+
+        g_str_output_auth2-ship_to_city = g_str_global_tmp-ship_to_city.
+        CONDENSE g_str_output_auth2-ship_to_city.
+
+        g_str_output_auth2-ship_to_state_code = g_str_global_tmp-shiptostatecode.
+        CONDENSE g_str_output_auth2-ship_to_state_code.
+
+        g_str_output_auth2-ship_to_pincode = g_str_global_tmp-ship_to_pincode.
+        CONDENSE g_str_output_auth2-ship_to_pincode.
+
+        g_str_output_auth2-payee_name = g_str_global_tmp-payee_name.
+        g_str_output_auth2-payee_account_number = g_str_global_tmp-payee_account_number.
+        g_str_output_auth2-payment_amount_due = g_str_global_tmp-amt_due_for_payment.
+        g_str_output_auth2-transaction_reference_id = g_str_global_tmp-transaction_ref_id.
+
+
+        g_str_output_auth2-ref_document_remarks = g_str_global_tmp-refdocumentremarks.
+        g_str_output_auth2-ref_document_period_start_date = g_str_global_tmp-refdocumentperiodstartdate.
+        IF g_str_global_tmp-refdocumentperiodstartdate IS INITIAL.
+          CLEAR g_str_output_auth2-ref_document_period_start_date.
+        ENDIF.
+        g_str_output_auth2-ref_document_period_end_date = g_str_global_tmp-refdocumentperiodenddate.
+        IF g_str_global_tmp-refdocumentperiodenddate IS INITIAL.
+          CLEAR g_str_output_auth2-ref_document_period_end_date.
+        ENDIF.
+        g_str_output_auth2-ref_preceding_document_details = g_str_global_tmp-refprecedingdocumentdetails.
+        IF g_str_global_tmp-refprecedingdocumentdetails IS INITIAL.
+          CLEAR g_str_output_auth2-ref_preceding_document_details.
+        ENDIF.
+
+        CONDENSE g_str_output_auth2-ref_preceding_document_details.
+
+        g_str_output_auth2-ref_contract_details = g_str_global_tmp-refcontractdetails.
+        g_str_output_auth2-additional_supporting_document = g_str_global_tmp-addsupportingdocdetails.
+
+        g_str_output_auth2-bill_number  = g_str_global_tmp-bill_number.
+        IF g_str_global_tmp-bill_number IS INITIAL.
+          CLEAR g_str_output_auth2-bill_number.
+        ENDIF.
+        CONDENSE g_str_output_auth2-bill_number.
+
+        g_str_output_auth2-bill_date = g_str_global_tmp-bill_date.
+        IF g_str_global_tmp-bill_date IS INITIAL.
+          CLEAR g_str_output_auth2-bill_date.
+        ENDIF.
+        CONDENSE g_str_output_auth2-bill_date.
+
+        g_str_output_auth2-port_code = g_str_global_tmp-portcode.
+        CONDENSE g_str_output_auth2-port_code.
+
+        g_str_output_auth2-document_currency_code = g_str_global_tmp-doc_currency_code.
+        g_str_output_auth2-destination_country  = g_str_global_tmp-destinationcountry.
+        g_str_output_auth2-export_duty  = g_str_global_tmp-exportduty.
+
+        g_str_output_auth2-pos  = g_str_global_tmp-pos.
+        CONDENSE g_str_output_auth2-pos.
+
+        g_str_output_auth2-document_value  = g_str_global_tmp-document_value.
+        IF g_str_global_tmp-document_value IS INITIAL.
+          CLEAR g_str_output_auth2-document_value.
+        ENDIF.
+        CONDENSE g_str_output_auth2-document_value.
+
+        g_str_output_auth2-document_value_in_foreign_curr  = g_str_global_tmp-documentvalueinforeigncurrency.
+        IF g_str_global_tmp-documentvalueinforeigncurrency IS INITIAL.
+          CLEAR g_str_output_auth2-document_value_in_foreign_curr .
+        ENDIF.
+        CONDENSE g_str_output_auth2-document_value_in_foreign_curr.
+
+        g_str_output_auth2-rounded_off_amount  = g_str_global_tmp-roundoffamount.
+        IF g_str_global_tmp-roundoffamount IS INITIAL.
+          CLEAR g_str_output_auth2-rounded_off_amount.
+        ENDIF.
+
+        g_str_output_auth2-differential_percentage  = g_str_global_tmp-differential_percent.
+        IF g_str_global_tmp-differential_percent IS INITIAL.
+          CLEAR g_str_output_auth2-differential_percentage.
+        ENDIF.
+
+        g_str_output_auth2-reverse_charge  = g_str_global_tmp-reverse_charge.
+        CONDENSE g_str_output_auth2-reverse_charge.
+
+        g_str_output_auth2-claim_refund  = g_str_global_tmp-claim_refund.
+        CONDENSE g_str_output_auth2-claim_refund.
+
+        g_str_output_auth2-under_igst_act  = g_str_global_tmp-under_igst_act.
+        CONDENSE g_str_output_auth2-under_igst_act.
+
+        g_str_output_auth2-refund_eligibility = g_str_global_tmp-refund_eligibility.
+        CONDENSE g_str_output_auth2-refund_eligibility.
+
+        g_str_output_auth2-ecommerce_gstin  = g_str_global_tmp-ecommerce_gstin.
+        g_str_output_auth2-tds_gstin  = g_str_global_tmp-tdsgstin.
+        g_str_output_auth2-pnr_or_unique_number  = g_str_global_tmp-pnroruniquenumber.
+        g_str_output_auth2-avail_provisional_itc  = g_str_global_tmp-availprovisionalitc.
+        g_str_output_auth2-original_gstin  = g_str_global_tmp-original_gstin.
+        g_str_output_auth2-original_state_code = g_str_global_tmp-original_state_code.
+        g_str_output_auth2-original_trade_name = g_str_global_tmp-original_trade_name.
+        g_str_output_auth2-original_document_type = g_str_global_tmp-originaldocumenttype.
+        g_str_output_auth2-original_document_number = g_str_global_tmp-original_doc_number.
+        g_str_output_auth2-original_document_date = g_str_global_tmp-original_doc_date.
+        IF g_str_global_tmp-original_doc_date IS INITIAL.
+          CLEAR g_str_output_auth2-original_document_date.
+        ENDIF.
+        g_str_output_auth2-original_return_period = g_str_global_tmp-original_return_period.
+        g_str_output_auth2-original_amount_deducted = ''.
+        g_str_output_auth2-original_port_code = g_str_global_tmp-original_portcode.
+        g_str_output_auth2-transport_date_time = g_str_global_tmp-transportdatetime.
+        IF g_str_global_tmp-transportdatetime IS INITIAL.
+          CLEAR g_str_output_auth2-transport_date_time.
+        ENDIF.
+        CONDENSE g_str_output_auth2-transport_date_time.
+
+        g_str_output_auth2-transporter_id = g_str_global_tmp-transporter_id.
+        CONDENSE g_str_output_auth2-transporter_id.
+
+        g_str_output_auth2-transporter_name = g_str_global_tmp-transporter_name.
+        CONDENSE g_str_output_auth2-transporter_name.
+
+        g_str_output_auth2-transport_mode = g_str_global_tmp-transport_mode.
+        CONDENSE g_str_output_auth2-transport_mode.
+
+        g_str_output_auth2-distance = g_str_global_tmp-distance_level_km.
+        IF g_str_global_tmp-distance_level_km IS INITIAL.
+          CLEAR g_str_output_auth2-distance.
+        ENDIF.
+        CONDENSE g_str_output_auth2-distance.
+
+        g_str_output_auth2-transport_document_number = g_str_global_tmp-transport_doc_num.
+        CONDENSE g_str_output_auth2-transport_document_number.
+
+        g_str_output_auth2-transport_document_date = g_str_global_tmp-transport_doc_date.
+        IF g_str_global_tmp-transport_doc_date IS INITIAL.
+          CLEAR g_str_output_auth2-transport_document_date.
+        ELSE.
+        ENDIF.
+        CONDENSE g_str_output_auth2-transport_document_date.
+
+        g_str_output_auth2-vehicle_number = g_str_global_tmp-vehicle_number.
+        CONDENSE g_str_output_auth2-vehicle_number.
+
+        g_str_output_auth2-vehicle_type = g_str_global_tmp-vehicle_type.
+        CONDENSE g_str_output_auth2-vehicle_type.
+
+        g_str_output_auth2-to_email_addresses = g_str_global_tmp-to_email_addr.
+        g_str_output_auth2-to_mobile_numbers = g_str_global_tmp-to_mobile_numbers.
+        IF g_str_global_tmp-to_mobile_numbers IS INITIAL.
+          CLEAR g_str_output_auth2-to_mobile_numbers.
+        ENDIF.
+        g_str_output_auth2-jw_original_document_number = g_str_global_tmp-jworiginaldocumentnumber.
+        g_str_output_auth2-jw_original_document_date = g_str_global_tmp-jworiginaldocumentdate.
+        g_str_output_auth2-jw_document_number = g_str_global_tmp-jwdocumentnumber.
+        g_str_output_auth2-jw_document_date = g_str_global_tmp-jwdocumentdate.
+
+        g_str_output_auth2-custom1 = g_str_global_tmp-custom1.
+        CONDENSE g_str_output_auth2-custom1.
+        g_str_global1-custom1 = g_str_global_tmp-custom1.
+        g_str_global1-companycode = g_str_global_tmp-bukrs.
+
+        g_str_output_auth2-custom2 = g_str_global_tmp-custom2.
+        CONDENSE g_str_output_auth2-custom2.
+
+        g_str_output_auth2-custom3 = g_str_global_tmp-custom3.
+        CONDENSE g_str_output_auth2-custom3.
+
+        g_str_output_auth2-custom4 = g_str_global_tmp-custom4.
+        CONDENSE g_str_output_auth2-custom4.
+
+        g_str_output_auth2-custom5 = g_str_global_tmp-custom5.
+        CONDENSE g_str_output_auth2-custom5.
+
+        g_str_output_auth2-custom6 = g_str_global_tmp-custom6.
+        CONDENSE g_str_output_auth2-custom6.
+
+        g_str_output_auth2-custom7 = g_str_global_tmp-custom7.
+        CONDENSE g_str_output_auth2-custom7..
+
+        g_str_output_auth2-custom8 = g_str_global_tmp-custom8.
+        CONDENSE g_str_output_auth2-custom8.
+
+        g_str_output_auth2-custom9 = g_str_global_tmp-custom9.
+        CONDENSE g_str_output_auth2-custom9.
+
+        g_str_output_auth2-custom10 = g_str_global_tmp-custom10.
+        CONDENSE g_str_output_auth2-custom10.
+      ENDAT.
+
+
+
+
+      ASSIGN  g_str_output_auth2-items TO FIELD-SYMBOL(<fs_items>).
+      APPEND INITIAL LINE TO <fs_items> ASSIGNING FIELD-SYMBOL(<ls_items>).
+
+      lv_srno = lv_srno + 1.
+      lv_srno_c = lv_srno.
+
+      <ls_items>-serial_number = lv_srno_c.
+      <ls_items>-is_service = g_str_global_tmp-isservice.
+
+      <ls_items>-hsn = g_str_global_tmp-hsn.
+      CONDENSE <ls_items>-hsn.
+
+      <ls_items>-product_code = g_str_global_tmp-productcode.
+      CONDENSE <ls_items>-product_code.
+
+      <ls_items>-item_name = g_str_global_tmp-itemname.
+      CONDENSE <ls_items>-item_name.
+
+      <ls_items>-item_description = g_str_global_tmp-item_description.
+      CONDENSE <ls_items>-item_description.
+
+      <ls_items>-nature_of_jwdone  = g_str_global_tmp-natureofjwdone.
+      <ls_items>-barcode  = g_str_global_tmp-barcode.
+
+      <ls_items>-uqc  = g_str_global_tmp-uqc.
+      CONDENSE <ls_items>-uqc.
+
+      <ls_items>-quantity  = g_str_global_tmp-quantity.
+      IF g_str_global_tmp-quantity IS INITIAL.
+        CLEAR <ls_items>-quantity.
+      ENDIF.
+      CONDENSE <ls_items>-quantity.
+
+      <ls_items>-free_quantity  = g_str_global_tmp-free_quantity.
+      IF g_str_global_tmp-free_quantity IS INITIAL.
+        CLEAR <ls_items>-free_quantity.
+      ENDIF.
+
+      <ls_items>-loss_unit_of_measure  = g_str_global_tmp-lossunitofmeasure.
+      <ls_items>-loss_total_quantity  = g_str_global_tmp-losstotalquantity.
+      IF g_str_global_tmp-losstotalquantity IS INITIAL.
+        CLEAR <ls_items>-loss_total_quantity.
+      ENDIF.
+
+      <ls_items>-rate  = g_str_global_tmp-rate.
+
+      CONDENSE <ls_items>-rate.
+
+      <ls_items>-cess_rate  = g_str_global_tmp-cessrate.
+
+      CONDENSE <ls_items>-cess_rate.
+
+      <ls_items>-state_cess_rate  = g_str_global_tmp-statecessrate.
+      IF g_str_global_tmp-statecessrate IS INITIAL.
+        CLEAR <ls_items>-state_cess_rate.
+      ENDIF.
+      CONDENSE <ls_items>-state_cess_rate.
+
+      <ls_items>-cess_non_advalorem_rate  = g_str_global_tmp-cess_non_advalo_rate.
+      IF g_str_global_tmp-cess_non_advalo_rate IS INITIAL.
+        CLEAR <ls_items>-cess_non_advalorem_rate.
+      ENDIF.
+
+      <ls_items>-price_per_quantity  = g_str_global_tmp-price_per_quantity.
+      IF g_str_global_tmp-price_per_quantity IS INITIAL.
+        CLEAR <ls_items>-price_per_quantity.
+      ENDIF.
+      CONDENSE <ls_items>-price_per_quantity.
+
+      <ls_items>-discount_amount  = g_str_global_tmp-discount_amount.
+      IF g_str_global_tmp-discount_amount IS INITIAL.
+        CLEAR <ls_items>-discount_amount.
+      ENDIF.
+
+
+      <ls_items>-gross_amount  = g_str_global_tmp-gross_amount.
+      IF g_str_global_tmp-gross_amount IS INITIAL.
+        CLEAR <ls_items>-gross_amount.
+      ENDIF.
+      CONDENSE <ls_items>-gross_amount.
+
+      <ls_items>-other_charges  = g_str_global_tmp-other_charges.
+      IF g_str_global_tmp-other_charges IS INITIAL.
+        CLEAR <ls_items>-other_charges.
+      ENDIF.
+
+      <ls_items>-taxable_value  = g_str_global_tmp-taxable_value.
+      IF g_str_global_tmp-taxable_value IS INITIAL.
+        CLEAR <ls_items>-taxable_value.
+      ENDIF.
+      CONDENSE <ls_items>-taxable_value.
+
+      <ls_items>-pre_tax_value  = g_str_global_tmp-pretaxvalue.
+      IF g_str_global_tmp-pretaxvalue IS INITIAL.
+        CLEAR <ls_items>-pre_tax_value.
+      ENDIF.
+
+      <ls_items>-igst_amount  = g_str_global_tmp-igst_amount.
+
+      CONDENSE <ls_items>-igst_amount.
+
+      <ls_items>-cgst_amount  = g_str_global_tmp-cgst_amount.
+
+      CONDENSE <ls_items>-cgst_amount.
+
+      <ls_items>-sgst_amount  = g_str_global_tmp-sgst_amount.
+
+      CONDENSE <ls_items>-sgst_amount.
+
+      <ls_items>-cess_amount  = g_str_global_tmp-cess_amount.
+
+      CONDENSE <ls_items>-cess_amount.
+
+      IF g_str_output_auth2-pos = '96' AND
+         ( g_str_output_auth2-transaction_type = 'EXPWP' OR
+           g_str_output_auth2-transaction_type = 'EXPWOP' ).
+
+        IF <ls_items>-igst_amount IS INITIAL OR <ls_items>-igst_amount = '0.00'.
+
+          <ls_items>-rate = 0.
+          <ls_items>-igst_amount = 0.
+        ENDIF.
+
+        CLEAR: <ls_items>-cgst_amount,
+               <ls_items>-sgst_amount,
+               <ls_items>-itc_cgst_amount,
+               <ls_items>-itc_sgst_amount.
+      ENDIF.
+
+
+      IF g_str_output_auth2-transaction_type = 'SEZWOP' OR
+          g_str_output_auth2-transaction_type = 'SEZWP' .
+
+        IF g_str_global_tmp-rate IS INITIAL OR
+           g_str_global_tmp-rate = '0.00'.
+
+          <ls_items>-rate = 0.
+          <ls_items>-igst_amount = 0.
+
+        ENDIF.
+
+        CLEAR: <ls_items>-cgst_amount,
+               <ls_items>-sgst_amount,
+               <ls_items>-itc_sgst_amount,
+               <ls_items>-itc_cgst_amount.
+
+      ENDIF.
+
+      IF g_str_output_auth2-transaction_type = 'B2B' OR g_str_output_auth2-transaction_type = 'B2C' OR g_str_output_auth2-transaction_type = 'CRN' OR g_str_output_auth2-transaction_type = 'DBN' .
+        IF g_str_output_auth2-bill_from_state_code NE g_str_output_auth2-bill_to_state_code.
+          IF <ls_items>-igst_amount = '0' OR <ls_items>-igst_amount = '0.00' OR  <ls_items>-igst_amount = ''.
+            CLEAR: <ls_items>-cgst_amount, <ls_items>-sgst_amount.
+
+            <ls_items>-igst_amount = '0'.
+
+          ENDIF.
+        ELSE.
+          IF <ls_items>-cgst_amount = '0' OR <ls_items>-cgst_amount = '0.00' OR <ls_items>-cgst_amount = ''.
+            CLEAR: <ls_items>-igst_amount.
+            <ls_items>-cgst_amount = '0'.
+            <ls_items>-sgst_amount = '0'.
+          ENDIF.
+        ENDIF.
+      ENDIF.
+
+      IF g_str_output_auth2-transaction_type = 'B2B' OR g_str_output_auth2-transaction_type = 'B2C' OR g_str_output_auth2-transaction_type = 'CRN' OR g_str_output_auth2-transaction_type = 'DBN' .
+        IF g_str_output_auth2-bill_from_state_code NE g_str_output_auth2-bill_to_state_code.
+          IF <ls_items>-igst_amount = '0' OR <ls_items>-igst_amount = '0.00'.
+            CLEAR: <ls_items>-cgst_amount, <ls_items>-sgst_amount.
+            <ls_items>-igst_amount = '0'.
+          ENDIF.
+          IF <ls_items>-cgst_amount = '0.00' OR <ls_items>-cgst_amount = '0'.
+            CLEAR: <ls_items>-cgst_amount,<ls_items>-sgst_amount .
+          ENDIF.
+        ELSE.
+          IF <ls_items>-cgst_amount = '0' OR <ls_items>-cgst_amount = '0.00'.
+            CLEAR: <ls_items>-igst_amount.
+            <ls_items>-cgst_amount = '0'.
+            <ls_items>-sgst_amount = '0'.
+          ENDIF.
+          IF <ls_items>-igst_amount = '0.00' OR <ls_items>-igst_amount = '0'.
+            CLEAR: <ls_items>-igst_amount.
+          ENDIF.
+        ENDIF.
+
+      ENDIF.
+
+      <ls_items>-state_cess_amount  = g_str_global_tmp-state_cess_amount.
+      IF g_str_global_tmp-state_cess_amount IS INITIAL.
+        CLEAR <ls_items>-state_cess_amount.
+      ENDIF.
+
+      <ls_items>-state_cess_non_advalorem_amoun  = g_str_global_tmp-state_cess_non_advalo_amount.
+      IF g_str_global_tmp-state_cess_non_advalo_amount IS INITIAL.
+        CLEAR <ls_items>-state_cess_non_advalorem_amoun.
+      ENDIF.
+
+      <ls_items>-cess_non_advalorem_amount  = g_str_global_tmp-cess_non_advalo_amount.
+      IF g_str_global_tmp-cess_non_advalo_amount IS INITIAL.
+        CLEAR <ls_items>-cess_non_advalorem_amount.
+      ENDIF.
+
+      <ls_items>-order_line_reference  = g_str_global_tmp-orderlinereference.
+      <ls_items>-origin_country  = g_str_global_tmp-origincountry.
+      <ls_items>-item_serial_number  = g_str_global_tmp-itemserialnumber.
+
+      <ls_items>-item_total  = g_str_global_tmp-item_total + g_str_global_tmp-other_charges .
+      IF g_str_global_tmp-item_total IS INITIAL.
+        CLEAR <ls_items>-item_total.
+      ENDIF.
+      CONDENSE <ls_items>-item_total.
+
+      <ls_items>-item_attribute_details  = g_str_global_tmp-itemattributedetails.
+      <ls_items>-tax_type  = g_str_global_tmp-tax_type.
+      <ls_items>-batch_name_number  = g_str_global_tmp-batch_name_number.
+      <ls_items>-batch_expiry_date  = g_str_global_tmp-batch_expiry_date.
+      IF g_str_global_tmp-batch_expiry_date IS INITIAL.
+        CLEAR <ls_items>-batch_expiry_date.
+      ENDIF.
+
+      <ls_items>-warranty_date  = g_str_global_tmp-warranty_date.
+      IF g_str_global_tmp-warranty_date IS INITIAL.
+        CLEAR <ls_items>-warranty_date.
+      ENDIF.
+
+      <ls_items>-itc_eligibility  = g_str_global_tmp-itc_eligibility.
+      IF g_str_global_tmp-itc_eligibility IS INITIAL.
+        CLEAR <ls_items>-itc_eligibility.
+      ENDIF.
+      CONDENSE <ls_items>-itc_eligibility.
+
+      <ls_items>-itc_igst_amount  = g_str_global_tmp-itc_igst_amount.
+      IF g_str_global_tmp-itc_igst_amount IS INITIAL  .
+        CLEAR <ls_items>-itc_igst_amount.
+      ENDIF.
+
+      <ls_items>-itc_cgst_amount  = g_str_global_tmp-itc_cgst_amount.
+      IF g_str_global_tmp-itc_cgst_amount IS INITIAL.
+        CLEAR <ls_items>-itc_cgst_amount.
+      ENDIF.
+
+      <ls_items>-itc_sgst_amount  = g_str_global_tmp-itc_sgst_amount.
+      IF g_str_global_tmp-itc_sgst_amount IS INITIAL.
+        CLEAR <ls_items>-itc_sgst_amount.
+      ENDIF.
+
+      <ls_items>-itc_cess_amount  = g_str_global_tmp-itc_cess_amount.
+      IF g_str_global_tmp-itc_cess_amount IS INITIAL.
+        CLEAR <ls_items>-itc_cess_amount.
+      ENDIF.
+
+
+      <ls_items>-custom_item1  = g_str_global_tmp-custom_item1.
+      CONDENSE <ls_items>-custom_item1.
+
+      <ls_items>-custom_item2  = g_str_global_tmp-custom_item2.
+      CONDENSE <ls_items>-custom_item2.
+
+      <ls_items>-custom_item3  = g_str_global_tmp-custom_item3.
+      CONDENSE <ls_items>-custom_item3.
+
+      <ls_items>-custom_item4  = g_str_global_tmp-custom_item4.
+      CONDENSE <ls_items>-custom_item4.
+
+      <ls_items>-custom_item5  = g_str_global_tmp-custom_item5.
+      CONDENSE <ls_items>-custom_item5.
+
+      <ls_items>-custom_item6  = g_str_global_tmp-custom_item6.
+      CONDENSE <ls_items>-custom_item6.
+
+      <ls_items>-custom_item7  = g_str_global_tmp-custom_item7.
+      CONDENSE <ls_items>-custom_item7.
+
+      <ls_items>-custom_item8  = g_str_global_tmp-custom_item8.
+      CONDENSE <ls_items>-custom_item8.
+
+      <ls_items>-custom_item9  = g_str_global_tmp-custom_item9.
+      CONDENSE <ls_items>-custom_item9 .
+
+      <ls_items>-custom_item10  = g_str_global_tmp-custom_item10.
+      CONDENSE <ls_items>-custom_item10.
+
+********************************************************************************************** SOA For UAT Only
+      IF sy-sysid = 'SA1' OR sy-sysid = 'DR1' OR sy-sysid = 'QR1'.
+
+        g_str_output_auth2-bill_from_gstin = '29AACPH8447G000'."L_STR_ZEI_UAT_GSTIN-STCD3.
+        g_str_output_auth2-location_gstin = '29AACPH8447G000'."L_STR_ZEI_UAT_GSTIN-STCD3.
+        g_str_global1-locationgstin = '29AACPH8447G000'."L_STR_ZEI_UAT_GSTIN-STCD3.
+        g_str_output_auth2-bill_from_state_code = '29'.
+        g_str_output_auth2-bill_from_pincode = '560067'.
+
+      ENDIF.
+********************************************************************************************** EOA For UAT Only
+
+      AT END OF document_no.
+
+        APPEND g_str_output_auth2 TO g_tab_output_auth2-ei_einvoice_send_data_pipo_req-data.
+
+        g_tab_output_auth2-ei_einvoice_send_data_pipo_req-auth_token = g_token.
+        g_tab_output_auth2-ei_einvoice_send_data_pipo_req-content_type = g_str_zei_po_link-contyp.
+
+*        WAIT UP TO 2 SECONDS.
+*        CLEAR: g_tab_input_auth2.
+*        CREATE OBJECT g_ref_send_data.
+*        TRY .
+*            CALL METHOD g_ref_send_data->ei_send_data_pipo_syn_out_si
+*              EXPORTING
+*                output = g_tab_output_auth2
+*              IMPORTING
+*                input  = g_tab_input_auth2.
+*
+*          CATCH cx_ai_system_fault INTO DATA(lv_msg1).
+*            g_str_global1-error_description = 'Authentication funtion not working, RefID not generated'.
+*            g_str_global1-fail = 'X'.
+*        ENDTRY.
+*
+*        CLEAR: gv_err, g_tab_error_ref, g_str_error_ref.
+*
+*        IF g_tab_input_auth2-ei_sapei_send_data_pipo_respo-errors IS NOT INITIAL.
+*          MOVE g_tab_input_auth2-ei_sapei_send_data_pipo_respo-errors  TO g_tab_error_ref.
+*          LOOP AT g_tab_error_ref INTO g_str_error_ref.
+*
+*            IF gv_err IS INITIAL.
+*              gv_err = g_str_error_ref-messgae.
+*            ELSE.
+*              CONCATENATE gv_err ',' g_str_error_ref-messgae INTO gv_err.
+*            ENDIF.
+*            CLEAR g_str_error_ref.
+*          ENDLOOP.
+*          g_str_global1-error_description = gv_err.
+*          g_str_global1-fail = 'X'.
+*        ENDIF.
+*
+*        CLEAR g_refid.
+*        g_refid = g_tab_input_auth2-ei_sapei_send_data_pipo_respo-reference_id.
+*        IF g_refid IS INITIAL.
+*          g_str_global1-fail = 'X'.
+*        ENDIF.
+*        MODIFY zei_global FROM g_str_global1.
+*        COMMIT WORK.
+
+
+        "CLEAR g_tab_output_auth2.
+
+*        IF g_tab_input_auth2-ei_sapei_send_data_pipo_respo-reference_id IS NOT INITIAL.
+*          g_tab_output_auth3-ei_get_data_ref_pipo_req_mt-auth_token = g_token.
+*          g_tab_output_auth3-ei_get_data_ref_pipo_req_mt-content_type = g_str_zei_po_link-contyp.
+*          g_tab_output_auth3-ei_get_data_ref_pipo_req_mt-reference_id = g_refid.
+*
+*          WAIT UP TO 10 SECONDS.
+*          CREATE OBJECT g_ref_get_data.
+*          TRY .
+*              CALL METHOD g_ref_get_data->ei_get_data_ref_pipo_syn_out_s   " 3rd API to GET IRN based in Reference ID
+*                EXPORTING
+*                  output = g_tab_output_auth3
+*                IMPORTING
+*                  input  = g_tab_input_auth3.
+*
+*            CATCH cx_ai_system_fault INTO DATA(lv_msg2).
+*              g_str_global1-fail = 'X'.
+*          ENDTRY.
+*
+*          IF g_tab_input_auth3 IS NOT INITIAL.
+*
+*            CLEAR: g_status, g_tab_error, g_tab_report, g_tab_validations.
+*
+*            IF g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-status IS NOT INITIAL.
+*              MOVE g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-status TO g_status.
+*              g_str_global1-irn = g_status.
+*            ENDIF.
+*
+*            IF g_status = 'IP'.
+*              WHILE g_status = 'IP'.
+*                lv_num = lv_num + 1.
+*                CLEAR g_tab_input_auth3.
+*                WAIT UP TO 10 SECONDS.
+*                CREATE OBJECT g_ref_get_data.
+*
+*                TRY .
+*                    CALL METHOD g_ref_get_data->ei_get_data_ref_pipo_syn_out_s   " 3rd API to GET IRN based in Reference ID
+*                      EXPORTING
+*                        output = g_tab_output_auth3
+*                      IMPORTING
+*                        input  = g_tab_input_auth3.
+*                  CATCH cx_ai_system_fault INTO DATA(lv_msg3).
+*                ENDTRY.
+*
+*                IF g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-status  <> 'IP'.
+*                  g_status = g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-status.
+*                  EXIT.
+*                ENDIF.
+*
+*                IF lv_num > 15.
+*                  g_str_global1-error_description = 'Invoice is in process, Please check after some time.'.
+*                  g_str_global1-fail = 'X'.
+*                  WRITE: / g_str_global1-error_description.
+*                  EXIT.
+*                ENDIF.
+*              ENDWHILE.
+*            ENDIF.
+*
+*            CLEAR: g_tab_error, gv_err.
+*            IF g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-errors IS NOT INITIAL.
+*
+*              MOVE g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-errors  TO g_tab_error .
+*
+*              CLEAR g_str_error.
+*              LOOP AT g_tab_error INTO g_str_error .
+*                IF gv_err IS INITIAL.
+*                  gv_err = g_str_error-message.
+*                ELSE.
+*                  CONCATENATE gv_err ',' g_str_error-message INTO gv_err.
+*                ENDIF.
+*                CLEAR g_str_error.
+*              ENDLOOP.
+*              g_str_global1-error_description = gv_err.
+*              g_str_global1-fail = 'X' .
+*            ENDIF.
+*
+*            IF g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-data_report IS NOT INITIAL.
+*
+*              CLEAR g_tab_report.
+*              MOVE g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-data_report TO g_tab_report.
+*
+*              CLEAR g_str_report.
+*              READ TABLE g_tab_report INTO  g_str_report INDEX 1.
+*
+*              CLEAR g_tab_irn.
+*              MOVE g_str_report-e_inv TO g_tab_irn.
+*
+*              CLEAR g_str_irn.
+*              READ TABLE g_tab_irn INTO g_str_irn INDEX 1.
+*              IF sy-subrc = 0.
+*                IF g_str_irn-irn IS NOT INITIAL.
+*                  g_str_global1-irn = g_str_irn-irn.
+*                  g_str_global1-qrcode = g_str_irn-signed_qrcode.
+*                  g_str_global1-acknumber = g_str_irn-ack_number.
+*                  g_str_global1-ackdate = g_str_irn-ack_date.
+*                  g_str_global1-signedinvoice = g_str_irn-signed_invoice.
+*                  g_str_global1-send_date = sy-datum.
+*                  g_str_global1-createdby = sy-uname.
+*                  g_str_global1-send_time = sy-uzeit.
+*                  g_str_global1-success = 'X'.
+*                ELSE.
+*                  IF g_str_global1-irn = 'P'.
+*
+*                    g_str_global1-irn = g_str_irn-irn.
+*                    g_str_global1-qrcode = g_str_irn-signed_qrcode.
+*                    g_str_global1-acknumber = g_str_irn-ack_number.
+*                    g_str_global1-ackdate = g_str_irn-ack_date.
+*                    g_str_global1-signedinvoice = g_str_irn-signed_invoice.
+*                    g_str_global1-send_date = sy-datum.
+*                    g_str_global1-createdby = sy-uname.
+*                    g_str_global1-send_time = sy-uzeit.
+*                    g_str_global1-success = 'X'.
+*                  ELSE.
+*                    IF g_str_irn-errors IS NOT INITIAL.
+*                      CLEAR g_tab_irn_error.
+*                      MOVE g_str_irn-errors TO g_tab_irn_error.
+*                      CLEAR: gv_err, g_str_irn_error.
+*                      LOOP AT g_tab_irn_error INTO g_str_irn_error.
+*                        IF gv_err IS INITIAL.
+*                          gv_err = g_str_irn_error-message.
+*                        ELSE.
+*                          CONCATENATE gv_err ',' g_str_irn_error-message INTO gv_err.
+*                        ENDIF.
+*                        CLEAR g_str_irn_error.
+*                        g_str_global1-fail = 'X' .
+*                      ENDLOOP.
+*                      g_str_global1-error_description = gv_err.
+*
+*                    ENDIF.
+*                  ENDIF.
+*
+*                ENDIF.
+*              ENDIF.
+*
+*              CLEAR g_tab_ewb.
+*            ENDIF.
+*
+*            IF g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-validation_report IS NOT INITIAL.
+*              CLEAR g_tab_validations.
+*              MOVE g_tab_input_auth3-ei_sapget_data_ref_pipo_respo-validation_report TO g_tab_validations.
+*
+*              CLEAR g_tab_val.
+*              g_tab_val = g_tab_validations.
+*
+*              CLEAR g_str_val.
+*              READ TABLE g_tab_val INTO g_str_val INDEX 1.
+*              IF sy-subrc = 0.
+*
+*                CLEAR g_tab_val_error.
+*                MOVE g_str_val-property_errors TO g_tab_val_error.
+*
+*                CLEAR: g_str_val_error1, g_str_val_error, g_tab_val_error1.
+*                LOOP AT g_tab_val_error INTO g_str_val_error.
+*                  CLEAR g_tab_val_error2.
+*                  MOVE  g_str_val_error-errors TO g_tab_val_error2 .
+*                  LOOP AT g_tab_val_error2  INTO g_str_val_error1.
+*                    APPEND g_str_val_error1 TO g_tab_val_error1.
+*                    CLEAR g_str_val_error1.
+*                  ENDLOOP.
+*                ENDLOOP.
+*
+*                CLEAR: gv_err, g_str_val_error1.
+*                LOOP AT g_tab_val_error1 INTO g_str_val_error1.
+*                  IF gv_err IS INITIAL.
+*                    gv_err = g_str_val_error1-message.
+*                  ELSE.
+*                    CONCATENATE gv_err ',' g_str_val_error1-message INTO gv_err.
+*                  ENDIF.
+*                  CLEAR g_str_val_error1.
+*                  g_str_global1-fail = 'X' .
+*                ENDLOOP.
+*                g_str_global1-error_description = gv_err.
+*                CLEAR g_tab_val_error1.
+*              ENDIF.
+*            ENDIF.
+*          ENDIF.
+*
+*          CLEAR gv_err.
+*          IF g_str_global1-irn IS NOT INITIAL.
+*            CONCATENATE 'IRN number' g_str_global1-irn
+*                        'is generated against ODN Number'
+*                        g_str_global1-documentnumber
+*                      INTO gv_err
+*                      SEPARATED BY space.
+*            WRITE / gv_err.
+*            MESSAGE gv_err TYPE 'S'.
+*          ELSE.
+*            CONCATENATE 'IRN number is not generated against ODN Number'
+*                         g_str_global1-documentnumber
+*                         'please check ZEI_STATUS Tcode for error description'
+*                     INTO gv_err
+*                     SEPARATED BY space.
+*            WRITE / gv_err.
+*            MESSAGE gv_err TYPE 'S'.
+*          ENDIF.
+*
+*          CLEAR g_str_global1-reprocess.
+*
+*          MODIFY zei_global FROM g_str_global1.
+*          CLEAR g_str_global1.
+*          COMMIT WORK.
+*        ELSE.
+*          IF sy-batch = 'X'.
+*            MESSAGE: 'IRN number is not generated...' TYPE 'I'.
+*            WRITE:'IRN number is not generated...' .
+*          ENDIF.
+*
+*        ENDIF.
+*
+
+        CLEAR: g_str_global_tmp,
+               g_tab_input_auth2,
+               g_refid,
+               g_str_output_auth2,
+               g_tab_output_auth3,
+               g_tab_input_auth3,
+               g_status,
+               g_tab_error,
+               g_tab_report,
+               g_tab_validations,
+               g_tab_global1,
+               g_str_global1.
+
+
+      ENDAT.
+
+    ENDLOOP.
+  ENDMETHOD.
+
+  METHOD display_data.
+
+    "l_tab_out_final1
+
+    result = CORRESPONDING #( l_tab_out_final1 ).
+
+  ENDMETHOD.
+
+ENDCLASS.
