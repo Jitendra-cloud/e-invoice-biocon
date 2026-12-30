@@ -1,0 +1,10 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zei_einvoice_send_data_pipo_r2 {
+
+  controller   : prxctrltab;
+  auth_token   : abap.string(0);
+  content_type : abap.string(0);
+  data         : zei_einvoice_send_data_pi_tab1;
+
+}
