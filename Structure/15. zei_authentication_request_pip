@@ -1,0 +1,13 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zei_authentication_request_pip {
+
+  controller    : prxctrltab;
+  client_id     : abap.string(0);
+  content_type  : abap.string(0);
+  client_secret : abap.string(0);
+  force_refresh : abap.string(0);
+  username      : abap.string(0);
+  password      : abap.string(0);
+
+}
