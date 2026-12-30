@@ -1,0 +1,8 @@
+@EndUserText.label : 'Proxy Structure (generated)'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+define structure zei_authentication_req_pipo_mt {
+
+  controller                    : prxctrltab;
+  ei_authentication_req_pipo_mt : zei_authentication_request_pip;
+
+}
